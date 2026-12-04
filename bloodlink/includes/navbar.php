@@ -4,6 +4,8 @@
  * Displays Mode Switcher (Seeker <-> Donor), + SOS quick button, Notification Bell, and Logout.
  */
 
+require_once __DIR__ . '/csrf.php';
+
 $activeMode = $_SESSION['active_mode'] ?? 'seeker';
 $isDonor    = (int) ($_SESSION['is_donor'] ?? 0);
 $userRole   = $_SESSION['role'] ?? 'user';

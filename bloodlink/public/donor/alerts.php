@@ -15,6 +15,11 @@ $profStmt = $pdo->prepare('SELECT * FROM donor_profiles WHERE user_id = ? LIMIT 
 $profStmt->execute([$user['id']]);
 $profile = $profStmt->fetch();
 
+if (!$profile) {
+    setFlash('info', 'Please complete your donor profile to view compatible alerts.');
+    redirect('/public/seeker/become_donor.php');
+}
+
 $cooldown         = getCooldownStatus($profile['last_donation_date'] ?? null);
 $compatRecipients = getCompatibleRecipientGroups($profile['blood_group']);
 $placeholders     = implode(',', array_fill(0, count($compatRecipients), '?'));

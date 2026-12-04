@@ -15,6 +15,11 @@ $profStmt = $pdo->prepare('SELECT * FROM donor_profiles WHERE user_id = ? LIMIT 
 $profStmt->execute([$user['id']]);
 $profile = $profStmt->fetch();
 
+if (!$profile) {
+    setFlash('info', 'Please complete your donor profile to access Donor Mode.');
+    redirect('/public/seeker/become_donor.php');
+}
+
 $cooldown = getCooldownStatus($profile['last_donation_date'] ?? null);
 
 // Count compatible open requests (excluding self-match)
