@@ -20,6 +20,8 @@ if (!empty($_SESSION['user_id'])) {
         redirect('/public/seeker/dashboard.php');
     }
 }
+
+$flash = getFlash();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -44,6 +46,9 @@ if (!empty($_SESSION['user_id'])) {
     </header>
 
     <main class="container landing-hero">
+        <?php if ($flash): ?>
+            <div class="alert alert-<?= escape($flash['type']) ?>"><?= escape($flash['message']) ?></div>
+        <?php endif; ?>
         <div class="hero-content">
             <span class="badge badge-sos">100% Peer-to-Peer Voluntary Network</span>
             <h1>Connect directly with verified, eligible blood donors nearby.</h1>

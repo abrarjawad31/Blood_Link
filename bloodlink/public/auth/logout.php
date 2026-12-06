@@ -20,4 +20,4 @@ session_destroy();
 
 session_start();
 setFlash('info', 'You have been logged out safely.');
-redirect('/public/auth/login.php');
+redirect('/public/index.php');

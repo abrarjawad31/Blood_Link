@@ -89,6 +89,8 @@ $flash = getFlash();
 
         <div class="auth-footer">
             New to BloodLink? <a href="<?= escape(BASE_URL) ?>/public/auth/register.php">Create an account</a>
+            <br>
+            <a href="<?= escape(BASE_URL) ?>/public/index.php">Back to Home</a>
         </div>
 
         <?php if (DEV_MODE): ?>
