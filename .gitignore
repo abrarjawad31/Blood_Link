@@ -1,0 +1,4 @@
+# Ignore local XAMPP DEV_MODE OTP log and uploaded requisition slips
+uploads/otp_dev.log
+uploads/slips/*
+!uploads/slips/.htaccess
