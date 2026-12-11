@@ -87,6 +87,7 @@ CREATE TABLE `blood_requests` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `seeker_id` INT UNSIGNED NOT NULL,
   `patient_name` VARCHAR(100) NOT NULL,
+  `patient_illness` VARCHAR(150) NOT NULL,
   `blood_group` ENUM('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-') NOT NULL,
   `units_needed` TINYINT UNSIGNED NOT NULL DEFAULT 1,
   `urgency` ENUM('sos', 'scheduled') NOT NULL DEFAULT 'sos',
@@ -258,10 +259,10 @@ INSERT INTO `donor_profiles` (`user_id`, `blood_group`, `age`, `weight_kg`, `cit
 (6, 'O+', 31, 62.00, 'Dhaka', 'Mohammadpur', 1, NULL, 0, 1),
 (7, 'AB+', 34, 75.00, 'Chattogram', 'GEC Circle', 1, DATE_SUB(CURDATE(), INTERVAL 180 DAY), 4, 1);
 
-INSERT INTO `blood_requests` (`id`, `seeker_id`, `patient_name`, `blood_group`, `units_needed`, `urgency`, `needed_date`, `city`, `area`, `location_details`, `notes`, `status`) VALUES
-(1, 5, 'Sadia Islam', 'A+', 1, 'sos', CURDATE(), 'Dhaka', 'Dhanmondi', 'Near Green Road Gate 2, Dhanmondi', 'Urgent surgery requirement today afternoon.', 'matched'),
-(2, 5, 'Tariqul Islam', 'O-', 2, 'sos', CURDATE(), 'Dhaka', 'Uttara', 'Sector 7 Main Road, Uttara', 'Emergency trauma case, need O- donor immediately.', 'open'),
-(3, 4, 'Mahmudul Karim', 'B+', 1, 'scheduled', DATE_ADD(CURDATE(), INTERVAL 3 DAY), 'Dhaka', 'Banani', 'Road 11, Block F, Banani', 'Scheduled thalassemia transfusion.', 'open');
+INSERT INTO `blood_requests` (`id`, `seeker_id`, `patient_name`, `patient_illness`, `blood_group`, `units_needed`, `urgency`, `needed_date`, `city`, `area`, `location_details`, `notes`, `status`) VALUES
+(1, 5, 'Sadia Islam', 'Emergency Appendectomy Surgery', 'A+', 1, 'sos', CURDATE(), 'Dhaka', 'Dhanmondi', 'Near Green Road Gate 2, Dhanmondi', 'Urgent surgery requirement today afternoon.', 'matched'),
+(2, 5, 'Tariqul Islam', 'Road Accident Trauma', 'O-', 2, 'sos', CURDATE(), 'Dhaka', 'Uttara', 'Sector 7 Main Road, Uttara', 'Emergency trauma case, need O- donor immediately.', 'open'),
+(3, 4, 'Mahmudul Karim', 'Thalassemia Transfusion', 'B+', 1, 'scheduled', DATE_ADD(CURDATE(), INTERVAL 3 DAY), 'Dhaka', 'Banani', 'Road 11, Block F, Banani', 'Scheduled thalassemia transfusion.', 'open');
 
 INSERT INTO `request_responses` (`id`, `request_id`, `donor_id`, `response_status`, `responded_at`) VALUES
 (1, 1, 3, 'on_the_way', NOW());

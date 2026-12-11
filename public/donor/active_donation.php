@@ -12,7 +12,7 @@ $user = requireDonor();
 $pdo  = getDBConnection();
 
 $stmt = $pdo->prepare(
-    "SELECT rr.*, br.patient_name, br.blood_group, br.units_needed, br.urgency,
+    "SELECT rr.*, br.patient_name, br.patient_illness, br.blood_group, br.units_needed, br.urgency,
             br.city, br.area, br.location_details, br.slip_path,
             u.id AS seeker_id, u.full_name AS seeker_name, u.phone AS seeker_phone
      FROM request_responses rr
@@ -67,6 +67,9 @@ $flash = getFlash();
                                         <?= escape(str_replace('_', ' ', ucfirst($resp['response_status']))) ?>
                                     </span>
                                 </h3>
+                                <p class="muted-sm">
+                                    Reason / Illness: <strong><?= escape($resp['patient_illness'] ?? 'Not specified') ?></strong>
+                                </p>
                                 <p class="muted-sm">
                                     Meetup: <strong><?= escape($resp['location_details']) ?></strong> (<?= escape($resp['area']) ?>, <?= escape($resp['city']) ?>)
                                 </p>

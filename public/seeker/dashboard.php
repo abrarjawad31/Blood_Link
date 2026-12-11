@@ -111,6 +111,7 @@ $flash = getFlash();
                                         <strong><?= escape($req['patient_name']) ?></strong>
                                         <span class="badge badge-blood"><?= escape($req['blood_group']) ?></span>
                                         <span class="badge badge-<?= escape($req['urgency']) ?>"><?= escape(strtoupper($req['urgency'])) ?></span>
+                                        <div class="muted-sm">Reason: <?= escape($req['patient_illness'] ?? 'Not specified') ?></div>
                                         <div class="muted-sm"><?= escape($req['area']) ?>, <?= escape($req['city']) ?> &middot; <?= (int) $req['units_needed'] ?> unit(s)</div>
                                     </div>
                                     <div class="text-right">

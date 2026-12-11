@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Invalid security token. Please refresh and try again.';
     } else {
         $patientName     = trim($_POST['patient_name'] ?? '');
+        $patientIllness  = trim($_POST['patient_illness'] ?? '');
         $bloodGroup      = $_POST['blood_group'] ?? '';
         $unitsNeeded     = (int) ($_POST['units_needed'] ?? 1);
         $urgency         = ($_POST['urgency'] ?? 'sos') === 'scheduled' ? 'scheduled' : 'sos';
@@ -29,8 +30,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $locationDetails = trim($_POST['location_details'] ?? '');
         $notes           = trim($_POST['notes'] ?? '');
 
-        if ($patientName === '' || !in_array($bloodGroup, getAllBloodGroups(), true) || $city === '' || $area === '' || $locationDetails === '') {
-            $error = 'Please fill in all required fields (Patient Name, Blood Group, City, Area, Location Details).';
+        if ($patientName === '' || $patientIllness === '' || !in_array($bloodGroup, getAllBloodGroups(), true) || $city === '' || $area === '' || $locationDetails === '') {
+            $error = 'Please fill in all required fields (Patient Name, Patient Illness, Blood Group, City, Area, Location Details).';
         } elseif ($unitsNeeded < 1 || $unitsNeeded > 10) {
             $error = 'Units needed must be between 1 and 10.';
         } else {
@@ -69,12 +70,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($error === '') {
                 $stmt = $pdo->prepare(
                     'INSERT INTO blood_requests
-                     (seeker_id, patient_name, blood_group, units_needed, urgency, needed_date, city, area, location_details, slip_path, notes, status)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                     (seeker_id, patient_name, patient_illness, blood_group, units_needed, urgency, needed_date, city, area, location_details, slip_path, notes, status)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
                 );
                 $stmt->execute([
                     $user['id'],
                     $patientName,
+                    $patientIllness,
                     $bloodGroup,
                     $unitsNeeded,
                     $urgency,
@@ -106,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $donors = $donorStmt->fetchAll();
 
                     $notifTitle = ($urgency === 'sos' ? 'Urgent SOS: ' : 'Scheduled Request: ') . $bloodGroup . ' Needed';
-                    $notifBody  = $patientName . ' needs ' . $unitsNeeded . ' unit(s) of ' . $bloodGroup . ' in ' . $area . ', ' . $city . '.';
+                    $notifBody  = $patientName . ' (' . $patientIllness . ') needs ' . $unitsNeeded . ' unit(s) of ' . $bloodGroup . ' in ' . $area . ', ' . $city . '.';
                     foreach ($donors as $d) {
                         createNotification($pdo, (int) $d['user_id'], 'donor', $notifTitle, $notifBody, BASE_URL . '/public/donor/alerts.php');
                     }
@@ -151,6 +153,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="form-group">
                         <label for="patient_name">Patient Name *</label>
                         <input type="text" id="patient_name" name="patient_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patient_illness">Patient Illness / Reason for Blood *</label>
+                        <input type="text" id="patient_illness" name="patient_illness" placeholder="e.g. Dengue fever, Surgery, Thalassemia" required>
                     </div>
                     <div class="form-group">
                         <label for="blood_group">Required Blood Group *</label>

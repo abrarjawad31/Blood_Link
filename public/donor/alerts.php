@@ -89,6 +89,9 @@ $requests = $stmt->fetchAll();
                             </div>
 
                             <p class="muted-sm">
+                                Reason / Illness: <strong><?= escape($req['patient_illness'] ?? 'Not specified') ?></strong>
+                            </p>
+                            <p class="muted-sm">
                                 Location: <strong><?= escape($req['area']) ?>, <?= escape($req['city']) ?></strong>
                                 (<?= escape($req['location_details']) ?>)
                             </p>
