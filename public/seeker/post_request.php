@@ -155,7 +155,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <input type="text" id="patient_name" name="patient_name" required>
                     </div>
                     <div class="form-group">
-                        <label for="patient_illness">Patient Illness / Reason for Blood *</label>
+                        <label for="patient_illness">Reason for Blood *</label>
                         <input type="text" id="patient_illness" name="patient_illness" placeholder="e.g. Dengue fever, Surgery, Thalassemia" required>
                     </div>
                     <div class="form-group">
