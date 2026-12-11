@@ -157,7 +157,7 @@ usort($results, function ($a, $b) {
                                     (<?= escape((string) $donor['distance_km']) ?> km)
                                 <?php endif; ?>
                             </p>
-                            <p class="muted-sm">Contact: <code><?= escape(maskPhone($donor['phone'])) ?></code> (masked)</p>
+                            <p class="muted-sm">Contact: <code><?= escape(maskPhone($donor['phone'])) ?></code></p>
                             <p class="muted-sm">Past Donations: <?= (int) $donor['total_donations'] ?></p>
                             <div class="card-footer">
                                 <?php if ($donor['cooldown']['in_cooldown']): ?>
