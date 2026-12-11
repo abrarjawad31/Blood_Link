@@ -92,15 +92,6 @@ $flash = getFlash();
             <br>
             <a href="<?= escape(BASE_URL) ?>/public/index.php">Back to Home</a>
         </div>
-
-        <?php if (DEV_MODE): ?>
-            <div class="dev-hint">
-                <strong>Demo Accounts (DEV_MODE):</strong><br>
-                Seeker+Donor: <code>01711000002</code> (ayesha@bloodlink.local)<br>
-                Seeker Only: <code>01711000005</code> (rafiq@bloodlink.local)<br>
-                Admin: <code>01700000001</code> (admin@bloodlink.local)
-            </div>
-        <?php endif; ?>
     </div>
 </body>
 </html>
