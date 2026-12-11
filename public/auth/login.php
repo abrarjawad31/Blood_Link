@@ -82,7 +82,7 @@ $flash = getFlash();
             <div class="form-group">
                 <label for="identifier">Phone Number or Email</label>
                 <input type="text" id="identifier" name="identifier" value="<?= escape($identifier) ?>"
-                       placeholder="e.g. 01711000002 or ayesha@bloodlink.local" required autofocus>
+                       placeholder="Enter your phone number or email address" required autofocus>
             </div>
             <button type="submit" class="btn btn-primary btn-block">Send 6-Digit OTP</button>
         </form>
