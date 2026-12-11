@@ -41,17 +41,6 @@ $params = array_merge([$user['id']], $compatRecipients, [$user['id']]);
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $requests = $stmt->fetchAll();
-
-$donorLat = $profile['latitude'] !== null ? (float) $profile['latitude'] : null;
-$donorLng = $profile['longitude'] !== null ? (float) $profile['longitude'] : null;
-
-foreach ($requests as &$req) {
-    $rLat = $req['latitude'] !== null ? (float) $req['latitude'] : null;
-    $rLng = $req['longitude'] !== null ? (float) $req['longitude'] : null;
-    $req['distance_km'] = calculateHaversineKm($donorLat, $donorLng, $rLat, $rLng);
-    $req['tier_label']  = getDistanceTierLabel($req['distance_km']);
-}
-unset($req);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -96,7 +85,7 @@ unset($req);
                                     <span class="badge badge-blood"><?= escape($req['blood_group']) ?></span>
                                     <span class="badge badge-<?= escape($req['urgency']) ?>"><?= escape(strtoupper($req['urgency'])) ?></span>
                                 </div>
-                                <span class="badge badge-muted"><?= escape($req['tier_label']) ?></span>
+                                <span class="badge badge-muted"><?= escape($req['area']) ?>, <?= escape($req['city']) ?></span>
                             </div>
 
                             <p class="muted-sm">

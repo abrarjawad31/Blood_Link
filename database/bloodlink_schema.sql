@@ -38,8 +38,6 @@ CREATE TABLE `users` (
   `status` ENUM('active', 'warned', 'suspended', 'banned') NOT NULL DEFAULT 'active',
   `city` VARCHAR(100) DEFAULT NULL,
   `area` VARCHAR(100) DEFAULT NULL,
-  `latitude` DECIMAL(10, 7) DEFAULT NULL,
-  `longitude` DECIMAL(10, 7) DEFAULT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -71,8 +69,6 @@ CREATE TABLE `donor_profiles` (
   `weight_kg` DECIMAL(5, 2) NOT NULL,
   `city` VARCHAR(100) NOT NULL,
   `area` VARCHAR(100) NOT NULL,
-  `latitude` DECIMAL(10, 7) DEFAULT NULL,
-  `longitude` DECIMAL(10, 7) DEFAULT NULL,
   `is_available` TINYINT(1) NOT NULL DEFAULT 1,
   `last_donation_date` DATE DEFAULT NULL,
   `total_donations` INT UNSIGNED NOT NULL DEFAULT 0,
@@ -98,8 +94,6 @@ CREATE TABLE `blood_requests` (
   `city` VARCHAR(100) NOT NULL,
   `area` VARCHAR(100) NOT NULL,
   `location_details` VARCHAR(255) NOT NULL,
-  `latitude` DECIMAL(10, 7) DEFAULT NULL,
-  `longitude` DECIMAL(10, 7) DEFAULT NULL,
   `slip_path` VARCHAR(255) DEFAULT NULL,
   `notes` TEXT DEFAULT NULL,
   `status` ENUM('open', 'matched', 'fulfilled', 'cancelled', 'closed') NOT NULL DEFAULT 'open',
@@ -248,26 +242,26 @@ CREATE TABLE `broadcasts` (
 -- SEED DATA (Realistic Demo Accounts & Sample Records)
 -- ============================================================================
 
-INSERT INTO `users` (`id`, `full_name`, `phone`, `email`, `role`, `is_donor`, `status`, `city`, `area`, `latitude`, `longitude`) VALUES
-(1, 'Admin Moderator', '01700000001', 'admin@bloodlink.local', 'admin', 0, 'active', 'Dhaka', 'Dhanmondi', 23.7465000, 90.3760000),
-(2, 'Ayesha Rahman', '01711000002', 'ayesha@bloodlink.local', 'user', 1, 'active', 'Dhaka', 'Dhanmondi', 23.7461000, 90.3742000),
-(3, 'Tanvir Hasan', '01711000003', 'tanvir@bloodlink.local', 'user', 1, 'active', 'Dhaka', 'Mirpur', 23.8069000, 90.3687000),
-(4, 'Nusrat Jahan', '01711000004', 'nusrat@bloodlink.local', 'user', 1, 'active', 'Dhaka', 'Banani', 23.7937000, 90.4066000),
-(5, 'Rafiqul Islam', '01711000005', 'rafiq@bloodlink.local', 'user', 0, 'active', 'Dhaka', 'Uttara', 23.8759000, 90.3795000),
-(6, 'Farhana Akter', '01711000006', 'farhana@bloodlink.local', 'user', 1, 'active', 'Dhaka', 'Mohammadpur', 23.7654000, 90.3584000),
-(7, 'Kamrul Hasan', '01711000007', 'kamrul@bloodlink.local', 'user', 1, 'warned', 'Chattogram', 'GEC Circle', 22.3591000, 91.8215000);
+INSERT INTO `users` (`id`, `full_name`, `phone`, `email`, `role`, `is_donor`, `status`, `city`, `area`) VALUES
+(1, 'Admin Moderator', '01700000001', 'admin@bloodlink.local', 'admin', 0, 'active', 'Dhaka', 'Dhanmondi'),
+(2, 'Ayesha Rahman', '01711000002', 'ayesha@bloodlink.local', 'user', 1, 'active', 'Dhaka', 'Dhanmondi'),
+(3, 'Tanvir Hasan', '01711000003', 'tanvir@bloodlink.local', 'user', 1, 'active', 'Dhaka', 'Mirpur'),
+(4, 'Nusrat Jahan', '01711000004', 'nusrat@bloodlink.local', 'user', 1, 'active', 'Dhaka', 'Banani'),
+(5, 'Rafiqul Islam', '01711000005', 'rafiq@bloodlink.local', 'user', 0, 'active', 'Dhaka', 'Uttara'),
+(6, 'Farhana Akter', '01711000006', 'farhana@bloodlink.local', 'user', 1, 'active', 'Dhaka', 'Mohammadpur'),
+(7, 'Kamrul Hasan', '01711000007', 'kamrul@bloodlink.local', 'user', 1, 'warned', 'Chattogram', 'GEC Circle');
 
-INSERT INTO `donor_profiles` (`user_id`, `blood_group`, `age`, `weight_kg`, `city`, `area`, `latitude`, `longitude`, `is_available`, `last_donation_date`, `total_donations`, `eligibility_confirmed`) VALUES
-(2, 'O-', 26, 58.50, 'Dhaka', 'Dhanmondi', 23.7461000, 90.3742000, 1, DATE_SUB(CURDATE(), INTERVAL 130 DAY), 3, 1),
-(3, 'A+', 29, 71.00, 'Dhaka', 'Mirpur', 23.8069000, 90.3687000, 1, DATE_SUB(CURDATE(), INTERVAL 105 DAY), 2, 1),
-(4, 'B+', 24, 55.00, 'Dhaka', 'Banani', 23.7937000, 90.4066000, 0, DATE_SUB(CURDATE(), INTERVAL 25 DAY), 1, 1),
-(6, 'O+', 31, 62.00, 'Dhaka', 'Mohammadpur', 23.7654000, 90.3584000, 1, NULL, 0, 1),
-(7, 'AB+', 34, 75.00, 'Chattogram', 'GEC Circle', 22.3591000, 91.8215000, 1, DATE_SUB(CURDATE(), INTERVAL 180 DAY), 4, 1);
+INSERT INTO `donor_profiles` (`user_id`, `blood_group`, `age`, `weight_kg`, `city`, `area`, `is_available`, `last_donation_date`, `total_donations`, `eligibility_confirmed`) VALUES
+(2, 'O-', 26, 58.50, 'Dhaka', 'Dhanmondi', 1, DATE_SUB(CURDATE(), INTERVAL 130 DAY), 3, 1),
+(3, 'A+', 29, 71.00, 'Dhaka', 'Mirpur', 1, DATE_SUB(CURDATE(), INTERVAL 105 DAY), 2, 1),
+(4, 'B+', 24, 55.00, 'Dhaka', 'Banani', 0, DATE_SUB(CURDATE(), INTERVAL 25 DAY), 1, 1),
+(6, 'O+', 31, 62.00, 'Dhaka', 'Mohammadpur', 1, NULL, 0, 1),
+(7, 'AB+', 34, 75.00, 'Chattogram', 'GEC Circle', 1, DATE_SUB(CURDATE(), INTERVAL 180 DAY), 4, 1);
 
-INSERT INTO `blood_requests` (`id`, `seeker_id`, `patient_name`, `blood_group`, `units_needed`, `urgency`, `needed_date`, `city`, `area`, `location_details`, `latitude`, `longitude`, `notes`, `status`) VALUES
-(1, 5, 'Sadia Islam', 'A+', 1, 'sos', CURDATE(), 'Dhaka', 'Dhanmondi', 'Near Green Road Gate 2, Dhanmondi', 23.7440000, 90.3820000, 'Urgent surgery requirement today afternoon.', 'matched'),
-(2, 5, 'Tariqul Islam', 'O-', 2, 'sos', CURDATE(), 'Dhaka', 'Uttara', 'Sector 7 Main Road, Uttara', 23.8740000, 90.3980000, 'Emergency trauma case, need O- donor immediately.', 'open'),
-(3, 4, 'Mahmudul Karim', 'B+', 1, 'scheduled', DATE_ADD(CURDATE(), INTERVAL 3 DAY), 'Dhaka', 'Banani', 'Road 11, Block F, Banani', 23.7945000, 90.4050000, 'Scheduled thalassemia transfusion.', 'open');
+INSERT INTO `blood_requests` (`id`, `seeker_id`, `patient_name`, `blood_group`, `units_needed`, `urgency`, `needed_date`, `city`, `area`, `location_details`, `notes`, `status`) VALUES
+(1, 5, 'Sadia Islam', 'A+', 1, 'sos', CURDATE(), 'Dhaka', 'Dhanmondi', 'Near Green Road Gate 2, Dhanmondi', 'Urgent surgery requirement today afternoon.', 'matched'),
+(2, 5, 'Tariqul Islam', 'O-', 2, 'sos', CURDATE(), 'Dhaka', 'Uttara', 'Sector 7 Main Road, Uttara', 'Emergency trauma case, need O- donor immediately.', 'open'),
+(3, 4, 'Mahmudul Karim', 'B+', 1, 'scheduled', DATE_ADD(CURDATE(), INTERVAL 3 DAY), 'Dhaka', 'Banani', 'Road 11, Block F, Banani', 'Scheduled thalassemia transfusion.', 'open');
 
 INSERT INTO `request_responses` (`id`, `request_id`, `donor_id`, `response_status`, `responded_at`) VALUES
 (1, 1, 3, 'on_the_way', NOW());

@@ -23,7 +23,7 @@ function requireLogin(): array
     }
 
     $pdo = getDBConnection();
-    $stmt = $pdo->prepare('SELECT id, full_name, phone, email, role, is_donor, status, city, area, latitude, longitude FROM users WHERE id = ?');
+    $stmt = $pdo->prepare('SELECT id, full_name, phone, email, role, is_donor, status, city, area FROM users WHERE id = ?');
     $stmt->execute([$_SESSION['user_id']]);
     $user = $stmt->fetch();
 

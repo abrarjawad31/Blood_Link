@@ -25,7 +25,7 @@ $placeholders = implode(',', array_fill(0, count($compatibleGroups), '?'));
 
 // Query eligible peer donors (excluding self and suspended/banned accounts)
 $sql = "SELECT u.id AS user_id, u.full_name, u.phone, dp.blood_group, dp.city, dp.area,
-               dp.latitude, dp.longitude, dp.is_available, dp.last_donation_date, dp.total_donations
+               dp.is_available, dp.last_donation_date, dp.total_donations
         FROM donor_profiles dp
         INNER JOIN users u ON u.id = dp.user_id
         WHERE dp.user_id != ?
@@ -50,37 +50,16 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $donors = $stmt->fetchAll();
 
-// Compute Haversine distance & 90-day cooldown status for each donor
-$userLat = $user['latitude'] !== null ? (float) $user['latitude'] : null;
-$userLng = $user['longitude'] !== null ? (float) $user['longitude'] : null;
-
+// Compute 90-day cooldown status for each donor
 $results = [];
 foreach ($donors as $d) {
     $cooldown = getCooldownStatus($d['last_donation_date']);
     if ($availableOnly && $cooldown['in_cooldown']) {
         continue;
     }
-    $dLat = $d['latitude'] !== null ? (float) $d['latitude'] : null;
-    $dLng = $d['longitude'] !== null ? (float) $d['longitude'] : null;
-    $d['distance_km'] = calculateHaversineKm($userLat, $userLng, $dLat, $dLng);
-    $d['tier_label']  = getDistanceTierLabel($d['distance_km']);
-    $d['cooldown']    = $cooldown;
-    $results[] = $d;
+    $d['cooldown'] = $cooldown;
+    $results[]     = $d;
 }
-
-// Sort closest donors first when distance is available
-usort($results, function ($a, $b) {
-    if ($a['distance_km'] === null && $b['distance_km'] === null) {
-        return 0;
-    }
-    if ($a['distance_km'] === null) {
-        return 1;
-    }
-    if ($b['distance_km'] === null) {
-        return -1;
-    }
-    return $a['distance_km'] <=> $b['distance_km'];
-});
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -151,12 +130,6 @@ usort($results, function ($a, $b) {
                                 <span class="badge badge-blood"><?= escape($donor['blood_group']) ?></span>
                             </div>
                             <p class="muted-sm"><?= escape($donor['area']) ?>, <?= escape($donor['city']) ?></p>
-                            <p class="muted-sm">
-                                Distance: <strong><?= escape($donor['tier_label']) ?></strong>
-                                <?php if ($donor['distance_km'] !== null): ?>
-                                    (<?= escape((string) $donor['distance_km']) ?> km)
-                                <?php endif; ?>
-                            </p>
                             <p class="muted-sm">Contact: <code><?= escape(maskPhone($donor['phone'])) ?></code></p>
                             <p class="muted-sm">Past Donations: <?= (int) $donor['total_donations'] ?></p>
                             <div class="card-footer">

@@ -28,8 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $weightKg       = (float) ($_POST['weight_kg'] ?? 0);
         $city           = trim($_POST['city'] ?? '');
         $area           = trim($_POST['area'] ?? '');
-        $lat            = $_POST['latitude'] !== '' ? (float) $_POST['latitude'] : null;
-        $lng            = $_POST['longitude'] !== '' ? (float) $_POST['longitude'] : null;
         $lastDonation   = trim($_POST['last_donation_date'] ?? '');
         $confirmed      = !empty($_POST['eligibility_confirmed']);
 
@@ -51,18 +49,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($profile) {
                 $stmt = $pdo->prepare(
                     'UPDATE donor_profiles
-                     SET blood_group = ?, age = ?, weight_kg = ?, city = ?, area = ?, latitude = ?, longitude = ?,
+                     SET blood_group = ?, age = ?, weight_kg = ?, city = ?, area = ?,
                          last_donation_date = ?, is_available = ?, eligibility_confirmed = 1
                      WHERE user_id = ?'
                 );
-                $stmt->execute([$bloodGroup, $age, $weightKg, $city, $area, $lat, $lng, $lastDateVal, $isAvailable, $user['id']]);
+                $stmt->execute([$bloodGroup, $age, $weightKg, $city, $area, $lastDateVal, $isAvailable, $user['id']]);
             } else {
                 $stmt = $pdo->prepare(
                     'INSERT INTO donor_profiles
-                     (user_id, blood_group, age, weight_kg, city, area, latitude, longitude, is_available, last_donation_date, eligibility_confirmed)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)'
+                     (user_id, blood_group, age, weight_kg, city, area, is_available, last_donation_date, eligibility_confirmed)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)'
                 );
-                $stmt->execute([$user['id'], $bloodGroup, $age, $weightKg, $city, $area, $lat, $lng, $isAvailable, $lastDateVal]);
+                $stmt->execute([$user['id'], $bloodGroup, $age, $weightKg, $city, $area, $isAvailable, $lastDateVal]);
             }
 
             $pdo->prepare('UPDATE users SET is_donor = 1, city = ?, area = ? WHERE id = ?')
@@ -138,20 +136,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="last_donation_date">Last Donation Date (Leave blank if never donated)</label>
-                        <input type="date" id="last_donation_date" name="last_donation_date" max="<?= date('Y-m-d') ?>"
-                               value="<?= escape((string) ($profile['last_donation_date'] ?? '')) ?>">
-                    </div>
-                    <div class="form-group">
-                        <label for="latitude">Latitude (Optional)</label>
-                        <input type="number" step="0.0000001" id="latitude" name="latitude" value="<?= escape((string) ($profile['latitude'] ?? '')) ?>">
-                    </div>
-                    <div class="form-group">
-                        <label for="longitude">Longitude (Optional)</label>
-                        <input type="number" step="0.0000001" id="longitude" name="longitude" value="<?= escape((string) ($profile['longitude'] ?? '')) ?>">
-                    </div>
+                <div class="form-group">
+                    <label for="last_donation_date">Last Donation Date (Leave blank if never donated)</label>
+                    <input type="date" id="last_donation_date" name="last_donation_date" max="<?= date('Y-m-d') ?>"
+                           value="<?= escape((string) ($profile['last_donation_date'] ?? '')) ?>">
                 </div>
 
                 <div class="form-group checkbox-group">

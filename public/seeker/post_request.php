@@ -28,8 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $area            = trim($_POST['area'] ?? '');
         $locationDetails = trim($_POST['location_details'] ?? '');
         $notes           = trim($_POST['notes'] ?? '');
-        $lat             = $_POST['latitude'] !== '' ? (float) $_POST['latitude'] : null;
-        $lng             = $_POST['longitude'] !== '' ? (float) $_POST['longitude'] : null;
 
         if ($patientName === '' || !in_array($bloodGroup, getAllBloodGroups(), true) || $city === '' || $area === '' || $locationDetails === '') {
             $error = 'Please fill in all required fields (Patient Name, Blood Group, City, Area, Location Details).';
@@ -71,8 +69,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($error === '') {
                 $stmt = $pdo->prepare(
                     'INSERT INTO blood_requests
-                     (seeker_id, patient_name, blood_group, units_needed, urgency, needed_date, city, area, location_details, latitude, longitude, slip_path, notes, status)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                     (seeker_id, patient_name, blood_group, units_needed, urgency, needed_date, city, area, location_details, slip_path, notes, status)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
                 );
                 $stmt->execute([
                     $user['id'],
@@ -84,8 +82,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $city,
                     $area,
                     $locationDetails,
-                    $lat,
-                    $lng,
                     $slipPath,
                     $notes ?: null,
                     'open',
@@ -199,17 +195,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="form-group">
                     <label for="location_details">Exact Meetup / Clinic Address *</label>
                     <input type="text" id="location_details" name="location_details" placeholder="e.g. Near Green Road Gate 2, Dhanmondi" required>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="latitude">Latitude (Optional, for distance tiering)</label>
-                        <input type="number" step="0.0000001" id="latitude" name="latitude" value="<?= escape((string) ($user['latitude'] ?? '')) ?>" placeholder="23.7465">
-                    </div>
-                    <div class="form-group">
-                        <label for="longitude">Longitude (Optional, for distance tiering)</label>
-                        <input type="number" step="0.0000001" id="longitude" name="longitude" value="<?= escape((string) ($user['longitude'] ?? '')) ?>" placeholder="90.3760">
-                    </div>
                 </div>
 
                 <div class="form-group">
