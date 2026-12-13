@@ -75,7 +75,7 @@ $userName   = $_SESSION['full_name'] ?? 'User';
         </div>
 
         <div class="user-chip">
-            <span class="user-name"><?= escape($userName) ?></span>
+            <a href="<?= escape(BASE_URL) ?>/public/profile.php" class="user-name" title="My Profile"><?= escape($userName) ?></a>
             <a href="<?= escape(BASE_URL) ?>/public/auth/logout.php" class="logout-link">Logout</a>
         </div>
     </div>
