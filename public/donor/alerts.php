@@ -81,7 +81,7 @@ $requests = $stmt->fetchAll();
                         <div class="card request-alert-card" id="alert-card-<?= (int) $req['id'] ?>">
                             <div class="card-header">
                                 <div>
-                                    <h3><?= escape($req['patient_name']) ?></h3>
+                                    <h3><?= escape($req['seeker_name']) ?></h3>
                                     <span class="badge badge-blood"><?= escape($req['blood_group']) ?></span>
                                     <span class="badge badge-<?= escape($req['urgency']) ?>"><?= escape(strtoupper($req['urgency'])) ?></span>
                                 </div>
@@ -95,7 +95,7 @@ $requests = $stmt->fetchAll();
                                 Meetup / Clinic Address: <strong><?= escape($req['location_details']) ?></strong>, <?= escape($req['city']) ?>
                             </p>
                             <p class="muted-sm">
-                                Units Needed: <?= (int) $req['units_needed'] ?> &middot; Seeker: <?= escape($req['seeker_name']) ?>
+                                Units Needed: <?= (int) $req['units_needed'] ?> &middot; Patient: <?= escape($req['patient_name']) ?>
                             </p>
                             <?php if ($req['notes']): ?>
                                 <p class="muted-sm">Notes: <?= escape($req['notes']) ?></p>

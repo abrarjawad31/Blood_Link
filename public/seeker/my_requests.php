@@ -177,10 +177,10 @@ $flash = getFlash();
                                     <span class="badge badge-status-<?= escape($req['status']) ?>"><?= escape(ucfirst($req['status'])) ?></span>
                                 </h3>
                                 <p class="muted-sm">
-                                    Reason / Illness: <strong><?= escape($req['patient_illness'] ?? 'Not specified') ?></strong>
+                                    Reason: <strong><?= escape($req['patient_illness'] ?? 'Not specified') ?></strong>
                                 </p>
                                 <p class="muted-sm">
-                                    <?= escape($req['location_details']) ?> (<?= escape($req['area']) ?>, <?= escape($req['city']) ?>)
+                                    <?= escape($req['location_details']) ?>
                                     &middot; <?= (int) $req['units_needed'] ?> unit(s)
                                     <?php if ($req['slip_path']): ?>
                                         &middot; <a href="<?= escape(BASE_URL . '/' . $req['slip_path']) ?>" target="_blank">View Slip</a>
