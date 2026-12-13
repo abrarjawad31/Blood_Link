@@ -71,7 +71,7 @@ $flash = getFlash();
                                     Reason / Illness: <strong><?= escape($resp['patient_illness'] ?? 'Not specified') ?></strong>
                                 </p>
                                 <p class="muted-sm">
-                                    Meetup: <strong><?= escape($resp['location_details']) ?></strong> (<?= escape($resp['area']) ?>, <?= escape($resp['city']) ?>)
+                                    Meetup / Clinic Address: <strong><?= escape($resp['location_details']) ?></strong>, <?= escape($resp['city']) ?>
                                 </p>
                                 <p class="muted-sm">
                                     Seeker: <strong><?= escape($resp['seeker_name']) ?></strong> &middot;

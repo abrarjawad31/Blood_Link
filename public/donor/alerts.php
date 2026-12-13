@@ -85,15 +85,14 @@ $requests = $stmt->fetchAll();
                                     <span class="badge badge-blood"><?= escape($req['blood_group']) ?></span>
                                     <span class="badge badge-<?= escape($req['urgency']) ?>"><?= escape(strtoupper($req['urgency'])) ?></span>
                                 </div>
-                                <span class="badge badge-muted"><?= escape($req['area']) ?>, <?= escape($req['city']) ?></span>
+                                <span class="badge badge-muted"><?= escape($req['city']) ?></span>
                             </div>
 
                             <p class="muted-sm">
                                 Reason / Illness: <strong><?= escape($req['patient_illness'] ?? 'Not specified') ?></strong>
                             </p>
                             <p class="muted-sm">
-                                Location: <strong><?= escape($req['area']) ?>, <?= escape($req['city']) ?></strong>
-                                (<?= escape($req['location_details']) ?>)
+                                Meetup / Clinic Address: <strong><?= escape($req['location_details']) ?></strong>, <?= escape($req['city']) ?>
                             </p>
                             <p class="muted-sm">
                                 Units Needed: <?= (int) $req['units_needed'] ?> &middot; Seeker: <?= escape($req['seeker_name']) ?>
