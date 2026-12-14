@@ -127,7 +127,7 @@ $flash = getFlash();
 
         <!-- Section 3: Why BloodLink is the Best Solution -->
         <section class="landing-section">
-            <h2 class="section-title">Why BloodLink is the Best Solution for Peer-to-Peer Blood Support?</h2>
+            <h2 class="section-title">Why BloodLink is the Best Solution <br>for Peer-to-Peer Blood Support?</h2>
             <p class="section-subtitle">
                 BloodLink brings together smart ABO/Rh matching, real-time notifications, direct peer chat,
                 and community safety tools — all in one simple platform.
@@ -202,7 +202,7 @@ $flash = getFlash();
                 <h4>Quick Links</h4>
                 <ul>
                     <li><a href="<?= escape(BASE_URL) ?>/public/auth/register.php">Create Account</a></li>
-                    <li><a href="<?= escape(BASE_URL) ?>/public/auth/login.php">Login with OTP</a></li>
+                    <li><a href="<?= escape(BASE_URL) ?>/public/auth/login.php">Login</a></li>
                     <li><a href="<?= escape(BASE_URL) ?>/public/seeker/post_request.php?urgency=sos">About</a></li>
                     <li><a href="<?= escape(BASE_URL) ?>/public/seeker/become_donor.php">Contact</a></li>
                 </ul>
