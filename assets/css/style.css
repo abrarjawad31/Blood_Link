@@ -266,24 +266,53 @@ code {
 }
 
 .landing-hero {
-    padding: 48px 20px;
+    padding: 12px 20px 56px;
+}
+
+.hero-banner {
+    width: 100%;
+    background: #b91c1c;
+    color: #ffffff;
+    padding: 56px 0;
 }
 
 .hero-content {
-    max-width: 720px;
-    margin-bottom: 36px;
+    max-width: 760px;
 }
 
 .hero-content h1 {
     font-size: 2.25rem;
     margin: 14px 0;
     line-height: 1.2;
+    color: #ffffff;
 }
 
-.hero-subtitle {
-    color: var(--muted);
+.hero-content .hero-subtitle {
+    color: rgba(255, 255, 255, 0.92);
     font-size: 1.05rem;
     margin-bottom: 22px;
+    max-width: 720px;
+}
+
+.hero-content .badge-sos,
+.hero-content .btn-primary {
+    background: #ffffff;
+    color: #b91c1c;
+}
+
+.hero-content .btn-primary:hover:not(:disabled) {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.hero-content .btn-outline {
+    background: transparent;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.75);
+}
+
+.hero-content .btn-outline:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.14);
 }
 
 .feature-grid {

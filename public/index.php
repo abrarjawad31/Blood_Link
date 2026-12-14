@@ -45,22 +45,26 @@ $flash = getFlash();
         </div>
     </header>
 
-    <main class="container landing-hero">
-        <?php if ($flash): ?>
-            <div class="alert alert-<?= escape($flash['type']) ?>"><?= escape($flash['message']) ?></div>
-        <?php endif; ?>
-        <div class="hero-content">
-            <span class="badge badge-sos">100% Peer-to-Peer Voluntary Network</span>
-            <h1>Connect directly with verified, eligible blood donors nearby.</h1>
-            <p class="hero-subtitle">
-                A sustainable blood donation ecosystem to serve humanity and save lives across all over the Bangladesh— no middlemen, no hospital portals, no fees.
-            </p>
-            <div class="hero-cta">
-                <a href="<?= escape(BASE_URL) ?>/public/auth/register.php" class="btn btn-primary btn-lg">Get Started</a>
-                <a href="<?= escape(BASE_URL) ?>/public/auth/login.php" class="btn btn-outline btn-lg">Sign In with Phone / Email</a>
+    <section class="hero-banner">
+        <div class="container">
+            <?php if ($flash): ?>
+                <div class="alert alert-<?= escape($flash['type']) ?>"><?= escape($flash['message']) ?></div>
+            <?php endif; ?>
+            <div class="hero-content">
+                <span class="badge badge-sos">100% Peer-to-Peer Voluntary Network</span>
+                <h1>Connect directly with verified, eligible blood donors nearby.</h1>
+                <p class="hero-subtitle">
+                    A sustainable blood donation ecosystem to serve humanity and save lives across all over the Bangladesh— no middlemen, no hospital portals, no fees.
+                </p>
+                <div class="hero-cta">
+                    <a href="<?= escape(BASE_URL) ?>/public/auth/register.php" class="btn btn-primary btn-lg">Get Started</a>
+                    <a href="<?= escape(BASE_URL) ?>/public/auth/login.php" class="btn btn-outline btn-lg">Sign In with Phone / Email</a>
+                </div>
             </div>
         </div>
+    </section>
 
+    <main class="container landing-hero">
         <!-- Section 1: Why Choose BloodLink? -->
         <section class="landing-section">
             <h2 class="section-title">Why Choose BloodLink?</h2>
