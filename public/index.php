@@ -127,7 +127,7 @@ $flash = getFlash();
 
         <!-- Section 3: Why BloodLink is the Best Solution -->
         <section class="landing-section">
-            <h2 class="section-title section-title-red">Why BloodLink is the Best Solution for Peer-to-Peer Blood Support?</h2>
+            <h2 class="section-title">Why BloodLink is the Best Solution for Peer-to-Peer Blood Support?</h2>
             <p class="section-subtitle">
                 BloodLink brings together smart ABO/Rh matching, real-time notifications, direct peer chat,
                 and community safety tools — all in one simple platform.
@@ -184,5 +184,47 @@ $flash = getFlash();
             </div>
         </section>
     </main>
+
+    <footer class="landing-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="<?= escape(BASE_URL) ?>/public/index.php" class="brand footer-logo">
+                    <span class="brand-drop">&#10084;</span>
+                    <span class="brand-text">BloodLink</span>
+                </a>
+                <p>
+                    A 100% peer-to-peer voluntary blood seeker &amp; donor network connecting verified,
+                    eligible donors directly with people in urgent need.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="<?= escape(BASE_URL) ?>/public/auth/register.php">Create Account</a></li>
+                    <li><a href="<?= escape(BASE_URL) ?>/public/auth/login.php">Login with OTP</a></li>
+                    <li><a href="<?= escape(BASE_URL) ?>/public/seeker/post_request.php?urgency=sos">About</a></li>
+                    <li><a href="<?= escape(BASE_URL) ?>/public/seeker/become_donor.php">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Safety &amp; Standards</h4>
+                <ul>
+                    <li>ABO / Rh Compatibility Matching</li>
+                    <li>90-Day Medical Cooldown Guard</li>
+                    <li>Masked Contact Until Acceptance</li>
+                    <li>Zero Fees &amp; Anti-Broker Policy</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <span>&copy; <?= date('Y') ?> BloodLink. All rights reserved.</span>
+                <span>100% Voluntary Peer-to-Peer Blood Network</span>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

@@ -266,7 +266,7 @@ code {
 }
 
 .landing-hero {
-    padding: 12px 20px 56px;
+    padding: 36px 20px 80px;
 }
 
 .hero-banner {
@@ -999,14 +999,14 @@ code {
 
 /* Landing Page Sections (Why Choose, Colored Stats, 6-Card Solution Grid) */
 .landing-section {
-    margin-top: 56px;
+    margin-top: 76px;
 }
 
 .section-title {
     text-align: center;
     font-size: 1.75rem;
     font-weight: 800;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     color: var(--text);
 }
 
@@ -1017,34 +1017,36 @@ code {
 .section-subtitle {
     text-align: center;
     max-width: 680px;
-    margin: 0 auto 32px;
+    margin: 0 auto 42px;
     color: var(--muted);
     font-size: 0.975rem;
+    line-height: 1.65;
 }
 
 /* Section 1: 4-column circular icon benefits */
 .why-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 28px;
-    margin-top: 28px;
+    gap: 36px;
+    margin-top: 38px;
     text-align: center;
 }
 
 .why-item h3 {
     font-size: 1.05rem;
-    margin-bottom: 6px;
+    margin-bottom: 10px;
 }
 
 .why-item p {
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     color: var(--muted);
+    line-height: 1.65;
 }
 
 .why-icon {
     width: 60px;
     height: 60px;
-    margin: 0 auto 14px;
+    margin: 0 auto 18px;
     border-radius: 50%;
     background: #fee2e2;
     color: #dc2626;
@@ -1062,13 +1064,13 @@ code {
 .highlight-stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 18px;
+    gap: 24px;
 }
 
 .highlight-stat-card {
     background: var(--surface);
     border-radius: 14px;
-    padding: 26px 18px;
+    padding: 32px 22px;
     text-align: center;
     box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
     border-top: 4px solid var(--primary);
@@ -1077,7 +1079,7 @@ code {
 .highlight-stat-value {
     font-size: 2rem;
     font-weight: 800;
-    margin-bottom: 6px;
+    margin-bottom: 10px;
 }
 
 .highlight-stat-label {
@@ -1102,14 +1104,14 @@ code {
 .solution-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 20px;
+    gap: 26px;
 }
 
 .solution-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 24px;
+    padding: 28px;
     box-shadow: var(--shadow);
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
@@ -1121,12 +1123,13 @@ code {
 
 .solution-card h3 {
     font-size: 1.05rem;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .solution-card p {
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     color: var(--muted);
+    line-height: 1.65;
 }
 
 .solution-icon {
@@ -1136,7 +1139,7 @@ code {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
 }
 
 .solution-icon svg {
@@ -1150,3 +1153,74 @@ code {
 .icon-rose   { background: #fce7f3; color: #db2777; }
 .icon-purple { background: #f3e8ff; color: #9333ea; }
 .icon-amber  { background: #fef3c7; color: #d97706; }
+
+/* Landing Footer */
+.landing-footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    padding-top: 52px;
+    margin-top: 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 36px;
+    padding-bottom: 40px;
+}
+
+.footer-logo .brand-text {
+    color: #ffffff;
+}
+
+.footer-brand p {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #94a3b8;
+    max-width: 360px;
+}
+
+.footer-col h4 {
+    color: #ffffff;
+    font-size: 0.975rem;
+    margin-bottom: 14px;
+}
+
+.footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.875rem;
+}
+
+.footer-col a {
+    color: #cbd5e1;
+}
+
+.footer-col a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    border-top: 1px solid #1e293b;
+    padding: 18px 0;
+    font-size: 0.825rem;
+    color: #94a3b8;
+}
+
+.footer-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
