@@ -112,7 +112,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
 
         <div class="auth-footer">
-            Already have an account? <a href="<?= escape(BASE_URL) ?>/public/auth/login.php">Sign In</a>
+            Already have an account? <a href="<?= escape(BASE_URL) ?>/public/auth/login.php">Sign in</a>
+            <br>
+            <a href="<?= escape(BASE_URL) ?>/public/index.php">Back to Home</a>
         </div>
     </div>
 </body>
