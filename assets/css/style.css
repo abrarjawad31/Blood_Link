@@ -1292,3 +1292,139 @@ code {
         gap: 28px;
     }
 }
+
+/* Section 4: FAQ Accordion */
+.faq-section {
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.faq-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.faq-pill {
+    display: inline-block;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.text-red {
+    color: #dc2626;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.faq-item:hover {
+    border-color: #dc2626;
+    box-shadow: 0 8px 22px rgba(220, 38, 38, 0.08);
+    transform: translateY(-2px);
+}
+
+.faq-item:hover .faq-q-text strong,
+.faq-item:hover .faq-chevron {
+    color: #b91c1c;
+}
+
+.faq-item[open] {
+    border-color: #fca5a5;
+}
+
+.faq-question {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.faq-q-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.faq-icon {
+    color: #dc2626;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.faq-q-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.faq-cat {
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+.faq-q-text strong {
+    font-size: 0.975rem;
+    color: var(--text);
+}
+
+.faq-item[open] .faq-q-text strong {
+    color: #b91c1c;
+}
+
+.faq-chevron {
+    color: var(--muted);
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+    color: #b91c1c;
+}
+
+.faq-answer {
+    padding: 0 20px 20px 52px;
+}
+
+.faq-answer p {
+    background: #fef2f2;
+    border-left: 3px solid #fca5a5;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #475569;
+    line-height: 1.65;
+}
