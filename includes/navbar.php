@@ -44,9 +44,6 @@ $userName   = $_SESSION['full_name'] ?? 'User';
                 <?php endif; ?>
             </div>
 
-            <a href="<?= escape(BASE_URL) ?>/public/seeker/post_request.php?urgency=sos" class="btn btn-sos btn-sm">
-                + SOS
-            </a>
         <?php else: ?>
             <div class="mode-switcher">
                 <a href="<?= escape(BASE_URL) ?>/public/admin/dashboard.php"

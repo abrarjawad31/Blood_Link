@@ -32,7 +32,7 @@ if ($activeMode === 'admin' && $userRole === 'admin') {
         ['label' => 'Post Blood Request', 'url' => '/public/seeker/post_request.php',  'match' => '/seeker/post_request.php'],
         ['label' => 'Search Donors',      'url' => '/public/seeker/search_donors.php', 'match' => '/seeker/search_donors.php'],
         ['label' => 'My Requests',        'url' => '/public/seeker/my_requests.php',   'match' => '/seeker/my_requests.php'],
-        ['label' => $isDonor ? 'Donor Eligibility' : 'Become a Donor', 'url' => '/public/seeker/become_donor.php', 'match' => '/seeker/become_donor.php'],
+        ['label' => $isDonor ? 'Donor Section' : 'Become a Donor',  'url' => $isDonor ? '/public/donor/dashboard.php' : '/public/seeker/become_donor.php','match' => $isDonor ? '/donor/dashboard.php' : '/seeker/become_donor.php'],
     ];
 }
 ?>

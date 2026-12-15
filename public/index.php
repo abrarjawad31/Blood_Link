@@ -248,47 +248,9 @@ $flash = getFlash();
                     </div>
                 </details>
             </div>
-        </section>
-
-        <!-- Section 2: Why Choose BloodLink? -->
-        <section class="landing-section">
-            <h2 class="section-title">Why Choose BloodLink?</h2>
-            <div class="why-grid">
-                <div class="why-item">
-                    <div class="why-icon">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                    </div>
-                    <h3>100% Free &amp; Peer-to-Peer</h3>
-                    <p>Completely free voluntary network with no middlemen, no hospital portals, and no hidden charges.</p>
-                </div>
-
-                <div class="why-item">
-                    <div class="why-icon">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    </div>
-                    <h3>Eligible Verified Donors</h3>
-                    <p>Every donor completes an age, weight, and 90-day medical cooldown eligibility check before donating.</p>
-                </div>
-
-                <div class="why-item">
-                    <div class="why-icon">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    </div>
-                    <h3>24/7 Emergency SOS</h3>
-                    <p>Post urgent SOS or scheduled blood requests anytime and alert compatible donors in your city.</p>
-                </div>
-
-                <div class="why-item">
-                    <div class="why-icon">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                    </div>
-                    <h3>Nationwide City Matching</h3>
-                    <p>Search and connect directly with compatible ABO/Rh donors across cities and neighborhoods.</p>
-                </div>
-            </div>
-        </section>
+        </section>      
         
-        <!-- Section 3: Why BloodLink is the Best Solution -->
+        <!-- Section 2: Why BloodLink is the Best Solution -->
         <section class="landing-section">
             <h2 class="section-title">Why BloodLink is the Best Solution <br>for Peer-to-Peer Blood Support?</h2>
             <p class="section-subtitle">
@@ -343,6 +305,44 @@ $flash = getFlash();
                     </div>
                     <h3>Safety &amp; Abuse Moderation</h3>
                     <p>Built-in reporting and moderator review keep BloodLink strictly voluntary and free from brokers or fee demands.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Why Choose BloodLink? -->
+        <section class="landing-section">
+            <h2 class="section-title">Why Choose BloodLink?</h2>
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </div>
+                    <h3>100% Free &amp; Peer-to-Peer</h3>
+                    <p>Completely free voluntary network with no middlemen, no hospital portals, and no hidden charges.</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Eligible Verified Donors</h3>
+                    <p>Every donor completes an age, weight, and 90-day medical cooldown eligibility check before donating.</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3>24/7 Emergency SOS</h3>
+                    <p>Post urgent SOS or scheduled blood requests anytime and alert compatible donors in your city.</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h3>Nationwide City Matching</h3>
+                    <p>Search and connect directly with compatible ABO/Rh donors across cities and neighborhoods.</p>
                 </div>
             </div>
         </section>

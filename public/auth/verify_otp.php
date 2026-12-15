@@ -118,7 +118,6 @@ $devNotice = (DEV_MODE && !empty($_SESSION['dev_otp_notice'])) ? $_SESSION['dev_
             <div class="dev-otp-banner">
                 <strong>DEV_MODE Notice:</strong> Your 6-digit OTP is
                 <span class="otp-code-badge"><?= escape($devNotice['code']) ?></span>
-                <small>(Also logged to <code>uploads/otp_dev.log</code>)</small>
             </div>
         <?php endif; ?>
 

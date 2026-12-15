@@ -108,7 +108,7 @@ $flash = getFlash();
                             <?php foreach ($recentRequests as $req): ?>
                                 <div class="list-item">
                                     <div>
-                                        <strong><?= escape($req['patient_name']) ?></strong>
+                                        <strong>Patient: </strong> <?= escape($req['patient_name']) ?>
                                         <span class="badge badge-blood"><?= escape($req['blood_group']) ?></span>
                                         <span class="badge badge-<?= escape($req['urgency']) ?>"><?= escape(strtoupper($req['urgency'])) ?></span>
                                         <div class="muted-sm">Reason: <?= escape($req['patient_illness'] ?? 'Not specified') ?></div>
