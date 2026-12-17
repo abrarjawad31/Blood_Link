@@ -54,6 +54,10 @@ function requireDonor(): array
 {
     $user = requireLogin();
 
+    if ($user['role'] === 'admin') {
+        redirect('/public/admin/dashboard.php');
+    }
+
     if ((int) $user['is_donor'] !== 1) {
         setFlash('info', 'Complete the Donor Eligibility Checklist first to unlock Donor Mode.');
         redirect('/public/seeker/become_donor.php');

@@ -44,14 +44,6 @@ $userName   = $_SESSION['full_name'] ?? 'User';
                 <?php endif; ?>
             </div>
 
-        <?php else: ?>
-            <div class="mode-switcher">
-                <a href="<?= escape(BASE_URL) ?>/public/admin/dashboard.php"
-                   class="mode-btn <?= $activeMode === 'admin' ? 'active' : '' ?>">Admin</a>
-                <button type="button"
-                        class="mode-btn <?= $activeMode === 'seeker' ? 'active' : '' ?>"
-                        data-switch-mode="seeker">Seeker</button>
-            </div>
         <?php endif; ?>
 
         <!-- Notification Bell (polled every 8s by assets/js/app.js) -->
