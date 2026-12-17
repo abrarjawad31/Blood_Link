@@ -39,6 +39,7 @@ $flash = getFlash();
                 <span class="brand-text">BloodLink</span>
             </a>
             <div class="landing-actions">
+                <a href="<?= escape(BASE_URL) ?>/public/contact.php" class="btn btn-outline">Contact</a>
                 <a href="<?= escape(BASE_URL) ?>/public/auth/login.php" class="btn btn-outline">Login with OTP</a>
                 <a href="<?= escape(BASE_URL) ?>/public/auth/register.php" class="btn btn-primary">Create Account</a>
             </div>
@@ -367,7 +368,7 @@ $flash = getFlash();
                     <li><a href="<?= escape(BASE_URL) ?>/public/auth/register.php">Create Account</a></li>
                     <li><a href="<?= escape(BASE_URL) ?>/public/auth/login.php">Login</a></li>
                     <li><a href="<?= escape(BASE_URL) ?>/public/seeker/post_request.php?urgency=sos">About</a></li>
-                    <li><a href="<?= escape(BASE_URL) ?>/public/seeker/become_donor.php">Contact</a></li>
+                    <li><a href="<?= escape(BASE_URL) ?>/public/contact.php">Contact</a></li>
                 </ul>
             </div>
 

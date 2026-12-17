@@ -239,6 +239,18 @@ CREATE TABLE `broadcasts` (
   CONSTRAINT `fk_bcast_admin` FOREIGN KEY (`admin_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 13. Universal Contact Messages Table
+CREATE TABLE `contact_messages` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED DEFAULT NULL,
+  `full_name` VARCHAR(100) NOT NULL,
+  `email` VARCHAR(120) NOT NULL,
+  `subject` VARCHAR(160) NOT NULL,
+  `message` TEXT NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ============================================================================
 -- SEED DATA (Realistic Demo Accounts & Sample Records)
 -- ============================================================================

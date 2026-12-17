@@ -47,6 +47,9 @@ if ($activeMode === 'admin' && $userRole === 'admin') {
                 <?= escape($item['label']) ?>
             </a>
         <?php endforeach; ?>
+        <a href="<?= escape(BASE_URL) ?>/public/contact.php" class="sidebar-link <?= strpos($currentPath, '/contact.php') !== false ? 'active' : '' ?>">
+            Contact Us
+        </a>
     </nav>
 
     <div class="sidebar-footer">
