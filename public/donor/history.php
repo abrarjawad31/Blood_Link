@@ -10,9 +10,11 @@ $user = requireDonor();
 $pdo  = getDBConnection();
 
 $stmt = $pdo->prepare(
-    'SELECT d.*, u.full_name AS seeker_name
+    'SELECT d.*, u.full_name AS seeker_name,
+            COALESCE(NULLIF(br.location_details, \'\'), d.city) AS meetup_location
      FROM donations d
      LEFT JOIN users u ON u.id = d.seeker_id
+     LEFT JOIN blood_requests br ON br.id = d.request_id
      WHERE d.donor_id = ?
      ORDER BY d.donation_date DESC, d.id DESC'
 );
@@ -68,8 +70,8 @@ if (!$selectedCert && !empty($donations)) {
                             In grateful recognition of your selfless voluntary blood donation of
                             <strong><?= escape($selectedCert['blood_group']) ?></strong>
                             (<?= (int) $selectedCert['units_donated'] ?> unit) on
-                            <strong><?= escape($selectedCert['donation_date']) ?></strong> in
-                            <strong><?= escape($selectedCert['city']) ?></strong>.
+                            <strong><?= escape($selectedCert['donation_date']) ?></strong> at
+                            <strong><?= escape($selectedCert['meetup_location']) ?></strong>.
                         </p>
                         <div class="cert-meta">
                             <span>Certificate ID: <code><?= escape($selectedCert['certificate_code']) ?></code></span>
@@ -93,7 +95,7 @@ if (!$selectedCert && !empty($donations)) {
                                     <th>Date</th>
                                     <th>Blood Group</th>
                                     <th>Units</th>
-                                    <th>City</th>
+                                    <th>Meetup / Clinic Address</th>
                                     <th>Seeker</th>
                                     <th>Certificate</th>
                                 </tr>
@@ -104,7 +106,7 @@ if (!$selectedCert && !empty($donations)) {
                                         <td><?= escape($don['donation_date']) ?></td>
                                         <td><span class="badge badge-blood"><?= escape($don['blood_group']) ?></span></td>
                                         <td><?= (int) $don['units_donated'] ?></td>
-                                        <td><?= escape($don['city']) ?></td>
+                                        <td><?= escape($don['meetup_location']) ?></td>
                                         <td><?= escape($don['seeker_name'] ?? 'Peer Seeker') ?></td>
                                         <td>
                                             <a href="?cert=<?= (int) $don['id'] ?>" class="btn btn-outline btn-sm">
