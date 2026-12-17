@@ -77,7 +77,7 @@ $flash = getFlash();
             </div>
 
             <div class="faq-list">
-                <details class="faq-item" open>
+                <details class="faq-item">
                     <summary class="faq-question">
                         <span class="faq-q-left">
                             <span class="faq-icon">
