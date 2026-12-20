@@ -29,7 +29,7 @@ $isUserLoggedIn = !empty($_SESSION['user_id']);
                     <li><a href="<?= escape(BASE_URL) ?>/public/auth/register.php">Create Account</a></li>
                     <li><a href="<?= escape(BASE_URL) ?>/public/auth/login.php">Login</a></li>
                 <?php endif; ?>
-                <li><a href="<?= escape(BASE_URL) ?>/public/contact.php">Contact</a></li>
+                <li><a href="<?= escape(BASE_URL) ?>/public/contact.php">Contact Us</a></li>
             </ul>
         </div>
 
