@@ -197,12 +197,15 @@ $flash = getFlash();
                 </section>
             </div>
 
-    <?php if ($isLoggedIn): ?>
-            </main>
-        </div>
-        <script src="<?= escape(BASE_URL) ?>/assets/js/app.js"></script>
-    <?php else: ?>
         </main>
+    <?php if ($isLoggedIn): ?>
+        </div>
+    <?php endif; ?>
+
+    <?php include __DIR__ . '/../includes/footer.php'; ?>
+
+    <?php if ($isLoggedIn): ?>
+        <script src="<?= escape(BASE_URL) ?>/assets/js/app.js"></script>
     <?php endif; ?>
 </body>
 </html>

@@ -204,6 +204,7 @@ $flash = getFlash();
         </main>
     </div>
 
+    <?php include __DIR__ . '/../../includes/footer.php'; ?>
     <script src="<?= escape(BASE_URL) ?>/assets/js/app.js"></script>
 </body>
 </html>
