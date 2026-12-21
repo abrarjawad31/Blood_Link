@@ -1479,6 +1479,12 @@ code {
     background: #1e293b;
 }
 
+.btn-outline.nav-active {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
 @media (max-width: 820px) {
     .contact-grid {
         grid-template-columns: 1fr;
