@@ -26,6 +26,9 @@ $pdo->exec(
 );
 
 $isLoggedIn = !empty($_SESSION['user_id']);
+if ($isLoggedIn && ($_SESSION['role'] ?? 'user') === 'admin') {
+    redirect('/public/admin/messages.php');
+}
 $prefillName = '';
 $prefillEmail = '';
 

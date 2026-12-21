@@ -17,6 +17,7 @@ if ($activeMode === 'admin' && $userRole === 'admin') {
         ['label' => 'Abuse Moderation',   'url' => '/public/admin/moderation.php', 'match' => '/admin/moderation.php'],
         ['label' => 'Blood Drives',       'url' => '/public/admin/drives.php',     'match' => '/admin/drives.php'],
         ['label' => 'Shortage Broadcasts','url' => '/public/admin/broadcasts.php', 'match' => '/admin/broadcasts.php'],
+        ['label' => 'User Messages',      'url' => '/public/admin/messages.php',   'match' => '/admin/messages.php'],
     ];
 } elseif ($activeMode === 'donor' && $isDonor === 1) {
     $navItems = [
@@ -47,9 +48,11 @@ if ($activeMode === 'admin' && $userRole === 'admin') {
                 <?= escape($item['label']) ?>
             </a>
         <?php endforeach; ?>
-        <a href="<?= escape(BASE_URL) ?>/public/contact.php" class="sidebar-link <?= strpos($currentPath, '/contact.php') !== false ? 'active' : '' ?>">
-            Contact Us
-        </a>
+        <?php if ($userRole !== 'admin'): ?>
+            <a href="<?= escape(BASE_URL) ?>/public/contact.php" class="sidebar-link <?= strpos($currentPath, '/contact.php') !== false ? 'active' : '' ?>">
+                Contact Us
+            </a>
+        <?php endif; ?>
     </nav>
 
     <div class="sidebar-footer">

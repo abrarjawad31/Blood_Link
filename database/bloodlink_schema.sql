@@ -247,6 +247,10 @@ CREATE TABLE `contact_messages` (
   `email` VARCHAR(120) NOT NULL,
   `subject` VARCHAR(160) NOT NULL,
   `message` TEXT NOT NULL,
+  `status` ENUM('unread', 'replied', 'resolved') NOT NULL DEFAULT 'unread',
+  `admin_reply` TEXT DEFAULT NULL,
+  `replied_by` INT UNSIGNED DEFAULT NULL,
+  `replied_at` DATETIME DEFAULT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
