@@ -598,6 +598,10 @@ code {
 }
 
 .sidebar {
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
     width: 240px;
     background: var(--surface);
     border-right: 1px solid var(--border);
@@ -652,6 +656,7 @@ code {
 
 .main-content {
     flex: 1;
+    min-width: 0;
     padding: 24px;
     max-width: 1120px;
 }
@@ -995,6 +1000,7 @@ code {
         left: -260px;
         top: 60px;
         bottom: 0;
+        height: auto;
         z-index: 40;
         transition: left 0.2s ease;
     }
@@ -1232,8 +1238,8 @@ code {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 36px;
+    grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+    gap: 32px;
     padding-bottom: 40px;
 }
 
@@ -1269,6 +1275,17 @@ code {
 
 .footer-col a:hover {
     color: #ffffff;
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-contact-item svg {
+    flex-shrink: 0;
+    color: #f87171;
 }
 
 .footer-bottom {
