@@ -109,6 +109,7 @@ $flash = getFlash();
                 </a>
                 <div class="landing-actions">
                     <a href="<?= escape(BASE_URL) ?>/public/index.php" class="btn btn-outline">Home</a>
+                    <a href="<?= escape(BASE_URL) ?>/public/about.php" class="btn btn-outline">About Us</a>
                     <a href="<?= escape(BASE_URL) ?>/public/contact.php" class="btn btn-outline nav-active" aria-current="page">Contact Us</a>
                     <a href="<?= escape(BASE_URL) ?>/public/auth/login.php" class="btn btn-outline">Login</a>
                     <a href="<?= escape(BASE_URL) ?>/public/auth/register.php" class="btn btn-primary">Create Account</a>

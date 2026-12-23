@@ -51,6 +51,9 @@ if ($activeMode === 'admin' && $userRole === 'admin') {
             </a>
         <?php endforeach; ?>
         <?php if ($userRole !== 'admin'): ?>
+            <a href="<?= escape(BASE_URL) ?>/public/about.php" class="sidebar-link <?= strpos($currentPath, '/about.php') !== false ? 'active' : '' ?>">
+                About Us
+            </a>
             <a href="<?= escape(BASE_URL) ?>/public/contact.php" class="sidebar-link <?= strpos($currentPath, '/contact.php') !== false ? 'active' : '' ?>">
                 Contact Us
             </a>

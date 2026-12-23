@@ -1502,6 +1502,38 @@ code {
     color: #b91c1c;
 }
 
+/* About Page Steps */
+.about-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.about-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.about-step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: 800;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.about-step h3 {
+    font-size: 0.975rem;
+    margin-bottom: 4px;
+}
+
 @media (max-width: 820px) {
     .contact-grid {
         grid-template-columns: 1fr;

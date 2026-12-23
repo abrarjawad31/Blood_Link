@@ -28,11 +28,13 @@ $isUserLoggedIn = !empty($_SESSION['user_id']);
                     <?php if (($_SESSION['role'] ?? 'user') === 'admin'): ?>
                         <li><a href="<?= escape(BASE_URL) ?>/public/admin/messages.php">User Messages</a></li>
                     <?php else: ?>
+                        <li><a href="<?= escape(BASE_URL) ?>/public/about.php">About Us</a></li>
                         <li><a href="<?= escape(BASE_URL) ?>/public/contact.php">Contact Us</a></li>
                     <?php endif; ?>
                 <?php else: ?>
                     <li><a href="<?= escape(BASE_URL) ?>/public/auth/register.php">Create Account</a></li>
                     <li><a href="<?= escape(BASE_URL) ?>/public/auth/login.php">Login</a></li>
+                    <li><a href="<?= escape(BASE_URL) ?>/public/about.php">About Us</a></li>
                     <li><a href="<?= escape(BASE_URL) ?>/public/contact.php">Contact Us</a></li>
                 <?php endif; ?>
             </ul>
