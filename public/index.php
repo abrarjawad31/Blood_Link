@@ -147,38 +147,38 @@ $featuredDonors = $pdo->query(
     <main class="container landing-hero">
 
         <!-- Dynamic Platform Statistics -->
-        <section class="landing-section" style="margin-top: 12px;">
-            <div class="highlight-stats-grid">
-                <div class="highlight-stat-card accent-red">
-                    <div class="stat-icon icon-red">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <section class="landing-section" style="margin-top: 20px;">
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </div>
-                    <div class="highlight-stat-value"><?= $totalRegisteredUsers ?></div>
-                    <div class="highlight-stat-label">Total Registered Users</div>
+                    <h3><?= $totalRegisteredUsers ?> Registered Users</h3>
+                    <p>Seekers and voluntary donors connected on our peer-to-peer network.</p>
                 </div>
 
-                <div class="highlight-stat-card accent-green">
-                    <div class="stat-icon icon-green">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                <div class="why-item">
+                    <div class="why-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
                     </div>
-                    <div class="highlight-stat-value"><?= $activeDonorsCount ?></div>
-                    <div class="highlight-stat-label">Active Donors</div>
+                    <h3><?= $activeDonorsCount ?> Active Donors</h3>
+                    <p>Verified, eligible donors currently available to respond to blood requests.</p>
                 </div>
 
-                <div class="highlight-stat-card accent-blue">
-                    <div class="stat-icon icon-blue">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <div class="why-item">
+                    <div class="why-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                     </div>
-                    <div class="highlight-stat-value"><?= $successfulDonationsCount ?></div>
-                    <div class="highlight-stat-label">Successful Blood Donations</div>
+                    <h3><?= $successfulDonationsCount ?> Successful Donations</h3>
+                    <p>Confirmed peer-to-peer blood donations completed safely through BloodLink.</p>
                 </div>
 
-                <div class="highlight-stat-card accent-purple">
-                    <div class="stat-icon icon-purple">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <div class="why-item">
+                    <div class="why-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                     </div>
-                    <div class="highlight-stat-value">64 Districts</div>
-                    <div class="highlight-stat-label">Nationwide Coverage in Bangladesh</div>
+                    <h3>All 64 Districts</h3>
+                    <p>Nationwide peer-to-peer blood support coverage across Bangladesh.</p>
                 </div>
             </div>
         </section>

@@ -24,11 +24,9 @@ $fullName     = trim($_POST['full_name'] ?? '');
 $age          = $_POST['age'] ?? '';
 $weight       = $_POST['weight_kg'] ?? '';
 $lastDonation = trim($_POST['last_donation_date'] ?? '');
-$hemoglobin   = $_POST['hemoglobin_ok'] ?? 'yes';
 $feelingWell  = $_POST['feeling_well'] ?? 'yes';
 $recentTattoo = $_POST['recent_tattoo_surgery'] ?? 'no';
 $pregnant     = $_POST['pregnant_breastfeeding'] ?? 'no';
-$chronic      = $_POST['chronic_condition'] ?? 'no';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verifyCsrfToken($_POST['csrf_token'] ?? null)) {
@@ -50,9 +48,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $reasons[] = '90-day medical cooldown is active (' . $cooldown['days_remaining'] . ' day(s) remaining until ' . $cooldown['next_eligible_date'] . ').';
             }
         }
-        if ($hemoglobin === 'no') {
-            $reasons[] = 'Hemoglobin level must be at least 12.5 g/dL to donate safely.';
-        }
         if ($feelingWell !== 'yes') {
             $reasons[] = 'You should be feeling healthy with no fever, cold, or active infection in the last 14 days.';
         }
@@ -61,9 +56,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if ($pregnant === 'yes') {
             $reasons[] = 'Blood donation is not recommended during pregnancy or breastfeeding.';
-        }
-        if ($chronic === 'yes') {
-            $reasons[] = 'Chronic or blood-borne conditions (e.g., Hepatitis B/C, HIV, uncontrolled heart disorder) require medical clearance.';
         }
 
         $isEligible = empty($reasons);
@@ -167,11 +159,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <input type="date" id="last_donation_date" name="last_donation_date" max="<?= date('Y-m-d') ?>" value="<?= escape($lastDonation) ?>">
                     </div>
                     <div class="form-group">
-                        <label for="hemoglobin_ok">Hemoglobin Level (&ge; 12.5 g/dL) *</label>
-                        <select id="hemoglobin_ok" name="hemoglobin_ok">
-                            <option value="yes" <?= $hemoglobin === 'yes' ? 'selected' : '' ?>>Yes / Normal (&ge; 12.5 g/dL)</option>
-                            <option value="unsure" <?= $hemoglobin === 'unsure' ? 'selected' : '' ?>>Not Sure (Will verify at donation)</option>
-                            <option value="no" <?= $hemoglobin === 'no' ? 'selected' : '' ?>>No (Low / Anemic)</option>
+                        <label for="pregnant_breastfeeding">Currently pregnant or breastfeeding? *</label>
+                        <select id="pregnant_breastfeeding" name="pregnant_breastfeeding">
+                            <option value="no" <?= $pregnant === 'no' ? 'selected' : '' ?>>No / Not Applicable</option>
+                            <option value="yes" <?= $pregnant === 'yes' ? 'selected' : '' ?>>Yes</option>
                         </select>
                     </div>
                 </div>
@@ -189,23 +180,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <select id="recent_tattoo_surgery" name="recent_tattoo_surgery">
                             <option value="no" <?= $recentTattoo === 'no' ? 'selected' : '' ?>>No</option>
                             <option value="yes" <?= $recentTattoo === 'yes' ? 'selected' : '' ?>>Yes</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="pregnant_breastfeeding">Currently pregnant or breastfeeding? *</label>
-                        <select id="pregnant_breastfeeding" name="pregnant_breastfeeding">
-                            <option value="no" <?= $pregnant === 'no' ? 'selected' : '' ?>>No / Not Applicable</option>
-                            <option value="yes" <?= $pregnant === 'yes' ? 'selected' : '' ?>>Yes</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="chronic_condition">Any transmissible or chronic blood/heart condition? *</label>
-                        <select id="chronic_condition" name="chronic_condition">
-                            <option value="no" <?= $chronic === 'no' ? 'selected' : '' ?>>No</option>
-                            <option value="yes" <?= $chronic === 'yes' ? 'selected' : '' ?>>Yes</option>
                         </select>
                     </div>
                 </div>
