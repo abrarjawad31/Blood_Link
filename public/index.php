@@ -78,6 +78,25 @@ if ($flash && ($flash['type'] ?? '') === 'contact_success') {
     $contactSuccess = $flash['message'];
     $flash = null;
 }
+
+// Fetch live platform statistics and featured donor cards for the index page
+$pdo = getDBConnection();
+$totalRegisteredUsers = (int) $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'user'")->fetchColumn();
+$activeDonorsCount = (int) $pdo->query(
+    "SELECT COUNT(*) FROM donor_profiles dp
+     INNER JOIN users u ON u.id = dp.user_id
+     WHERE dp.is_available = 1 AND u.status IN ('active', 'warned')"
+)->fetchColumn();
+$successfulDonationsCount = (int) $pdo->query('SELECT COUNT(*) FROM donations')->fetchColumn();
+
+$featuredDonors = $pdo->query(
+    "SELECT u.full_name, dp.blood_group, dp.area, dp.city, dp.is_available, dp.last_donation_date
+     FROM donor_profiles dp
+     INNER JOIN users u ON u.id = dp.user_id
+     WHERE u.status IN ('active', 'warned')
+     ORDER BY dp.is_available DESC, dp.id DESC
+     LIMIT 6"
+)->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -96,6 +115,8 @@ if ($flash && ($flash['type'] ?? '') === 'contact_success') {
             </a>
             <div class="landing-actions">
                 <a href="<?= escape(BASE_URL) ?>/public/index.php" class="btn btn-outline nav-active" aria-current="page">Home</a>
+                <a href="<?= escape(BASE_URL) ?>/public/find_donors.php" class="btn btn-outline">Find Donors</a>
+                <a href="<?= escape(BASE_URL) ?>/public/eligibility.php" class="btn btn-outline">Eligibility Checker</a>
                 <a href="#about" class="btn btn-outline">About Us</a>
                 <a href="#contact" class="btn btn-outline">Contact Us</a>
                 <a href="<?= escape(BASE_URL) ?>/public/auth/login.php" class="btn btn-outline">Login</a>
@@ -124,6 +145,82 @@ if ($flash && ($flash['type'] ?? '') === 'contact_success') {
     </section>
 
     <main class="container landing-hero">
+
+        <!-- Dynamic Platform Statistics -->
+        <section class="landing-section" style="margin-top: 12px;">
+            <div class="highlight-stats-grid">
+                <div class="highlight-stat-card accent-red">
+                    <div class="stat-icon icon-red">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="highlight-stat-value"><?= $totalRegisteredUsers ?></div>
+                    <div class="highlight-stat-label">Total Registered Users</div>
+                </div>
+
+                <div class="highlight-stat-card accent-green">
+                    <div class="stat-icon icon-green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                    </div>
+                    <div class="highlight-stat-value"><?= $activeDonorsCount ?></div>
+                    <div class="highlight-stat-label">Active Donors</div>
+                </div>
+
+                <div class="highlight-stat-card accent-blue">
+                    <div class="stat-icon icon-blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </div>
+                    <div class="highlight-stat-value"><?= $successfulDonationsCount ?></div>
+                    <div class="highlight-stat-label">Successful Blood Donations</div>
+                </div>
+
+                <div class="highlight-stat-card accent-purple">
+                    <div class="stat-icon icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <div class="highlight-stat-value">64 Districts</div>
+                    <div class="highlight-stat-label">Nationwide Coverage in Bangladesh</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Donor Cards -->
+        <section class="landing-section">
+            <div class="section-header-row">
+                <div>
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 6px;">Verified <span class="text-red">Blood Donors</span></h2>
+                    <p class="muted">Connect directly with voluntary peer donors across Bangladesh.</p>
+                </div>
+                <a href="<?= escape(BASE_URL) ?>/public/find_donors.php" class="btn btn-primary">Find Donors</a>
+            </div>
+
+            <div class="card-grid" style="margin-top: 24px;">
+                <?php if (empty($featuredDonors)): ?>
+                    <div class="card"><p class="muted">No donors registered yet.</p></div>
+                <?php else: ?>
+                    <?php foreach ($featuredDonors as $donor): ?>
+                        <?php $cooldown = getCooldownStatus($donor['last_donation_date']); ?>
+                        <div class="card donor-card">
+                            <div class="card-header">
+                                <h3><?= escape($donor['full_name']) ?></h3>
+                                <span class="badge badge-blood"><?= escape($donor['blood_group']) ?></span>
+                            </div>
+                            <p class="muted-sm">
+                                <strong>Address:</strong> <?= escape($donor['area']) ?>, <?= escape($donor['city']) ?>
+                            </p>
+                            <div class="card-footer">
+                                <?php if ($cooldown['in_cooldown']): ?>
+                                    <span class="badge badge-warning">Cooldown: <?= (int) $cooldown['days_remaining'] ?>d left</span>
+                                <?php elseif ((int) $donor['is_available'] === 1): ?>
+                                    <span class="badge badge-success">Available Now</span>
+                                <?php else: ?>
+                                    <span class="badge badge-muted">Currently Unavailable</span>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </div>
+        </section>
 
         <!-- Section 1: Frequently Asked Questions -->
         <section class="landing-section faq-section">
