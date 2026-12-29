@@ -34,8 +34,8 @@ $isUserLoggedIn = !empty($_SESSION['user_id']);
                 <?php else: ?>
                     <li><a href="<?= escape(BASE_URL) ?>/public/auth/register.php">Create Account</a></li>
                     <li><a href="<?= escape(BASE_URL) ?>/public/auth/login.php">Login</a></li>
-                    <li><a href="<?= escape(BASE_URL) ?>/public/about.php">About Us</a></li>
-                    <li><a href="<?= escape(BASE_URL) ?>/public/contact.php">Contact Us</a></li>
+                    <li><a href="<?= escape(BASE_URL) ?>/public/index.php#about">About Us</a></li>
+                    <li><a href="<?= escape(BASE_URL) ?>/public/index.php#contact">Contact Us</a></li>
                 <?php endif; ?>
             </ul>
         </div>
