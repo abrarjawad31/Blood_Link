@@ -1562,7 +1562,39 @@ code {
     flex-wrap: wrap;
 }
 
-/* Eligibility Checker Result */
+/* Eligibility Checker Result & Layout */
+.eligibility-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.guideline-card {
+    padding: 14px 16px;
+}
+
+.guideline-card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.guideline-card .data-table th,
+.guideline-card .data-table td {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+}
+
+.contact-public-main {
+    padding: 24px 20px 48px;
+}
+
+@media (max-width: 900px) {
+    .eligibility-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
 .eligibility-reasons {
     margin: 10px 0 0 20px;
     display: flex;

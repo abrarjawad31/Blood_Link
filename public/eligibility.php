@@ -8,6 +8,7 @@
 require_once __DIR__ . '/../config/constants.php';
 require_once __DIR__ . '/../includes/csrf.php';
 require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../includes/compatibility.php';
 
 $isLoggedIn = !empty($_SESSION['user_id']);
 $activeMode = $_SESSION['active_mode'] ?? 'seeker';
@@ -97,12 +98,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <main class="container contact-public-main">
     <?php endif; ?>
 
-            <div class="page-header">
+            <div class="eligibility-layout">
                 <div>
-                    <h1>Blood Donation Eligibility Checker</h1>
-                    <p class="muted">Answer a few quick personal and health questions to check if you are eligible to donate blood today.</p>
-                </div>
-            </div>
+                    <div class="page-header">
+                        <div>
+                            <h1>Blood Donation Eligibility Checker</h1>
+                            <p class="muted">Answer a few quick personal and health questions to check if you are eligible to donate blood today.</p>
+                        </div>
+                    </div>
 
             <?php if ($error): ?>
                 <div class="alert alert-danger"><?= escape($error) ?></div>
@@ -135,57 +138,93 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php endif; ?>
             <?php endif; ?>
 
-            <form method="POST" action="" class="card form-card">
-                <?= csrfField() ?>
+                    <form method="POST" action="" class="card">
+                        <?= csrfField() ?>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="full_name">Your Name (Optional)</label>
-                        <input type="text" id="full_name" name="full_name" value="<?= escape($fullName) ?>" placeholder="e.g. Ayesha Rahman">
-                    </div>
-                    <div class="form-group">
-                        <label for="age">Age (Years) *</label>
-                        <input type="number" id="age" name="age" min="1" max="120" value="<?= escape((string) $age) ?>" placeholder="18 - 65" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="weight_kg">Weight (kg) *</label>
-                        <input type="number" step="0.1" id="weight_kg" name="weight_kg" min="1" max="300" value="<?= escape((string) $weight) ?>" placeholder="50+" required>
-                    </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="full_name">Your Name (Optional)</label>
+                                <input type="text" id="full_name" name="full_name" value="<?= escape($fullName) ?>" placeholder="e.g. Ayesha Rahman">
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Age (Years) *</label>
+                                <input type="number" id="age" name="age" min="1" max="120" value="<?= escape((string) $age) ?>" placeholder="18 - 65" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="weight_kg">Weight (kg) *</label>
+                                <input type="number" step="0.1" id="weight_kg" name="weight_kg" min="1" max="300" value="<?= escape((string) $weight) ?>" placeholder="50+" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="last_donation_date">Last Donation Date (Leave blank if never)</label>
+                                <input type="date" id="last_donation_date" name="last_donation_date" max="<?= date('Y-m-d') ?>" value="<?= escape($lastDonation) ?>">
+                            </div>
+                            <div class="form-group">
+                                <label for="pregnant_breastfeeding">Currently pregnant or breastfeeding? *</label>
+                                <select id="pregnant_breastfeeding" name="pregnant_breastfeeding">
+                                    <option value="no" <?= $pregnant === 'no' ? 'selected' : '' ?>>No / Not Applicable</option>
+                                    <option value="yes" <?= $pregnant === 'yes' ? 'selected' : '' ?>>Yes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="feeling_well">Feeling healthy &amp; fever-free for the last 14 days? *</label>
+                                <select id="feeling_well" name="feeling_well">
+                                    <option value="yes" <?= $feelingWell === 'yes' ? 'selected' : '' ?>>Yes, feeling healthy</option>
+                                    <option value="no" <?= $feelingWell === 'no' ? 'selected' : '' ?>>No (Had fever, cold, or infection)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="recent_tattoo_surgery">Tattoo, piercing, or major surgery in last 6 months? *</label>
+                                <select id="recent_tattoo_surgery" name="recent_tattoo_surgery">
+                                    <option value="no" <?= $recentTattoo === 'no' ? 'selected' : '' ?>>No</option>
+                                    <option value="yes" <?= $recentTattoo === 'yes' ? 'selected' : '' ?>>Yes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg">Check My Eligibility</button>
+                    </form>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="last_donation_date">Last Donation Date (Leave blank if never)</label>
-                        <input type="date" id="last_donation_date" name="last_donation_date" max="<?= date('Y-m-d') ?>" value="<?= escape($lastDonation) ?>">
-                    </div>
-                    <div class="form-group">
-                        <label for="pregnant_breastfeeding">Currently pregnant or breastfeeding? *</label>
-                        <select id="pregnant_breastfeeding" name="pregnant_breastfeeding">
-                            <option value="no" <?= $pregnant === 'no' ? 'selected' : '' ?>>No / Not Applicable</option>
-                            <option value="yes" <?= $pregnant === 'yes' ? 'selected' : '' ?>>Yes</option>
-                        </select>
-                    </div>
-                </div>
+                <!-- Right Column: Blood Group Compatibility Guideline -->
+                <aside class="card guideline-card">
+                    <h2>Blood Group Guideline</h2>
+                    <p class="muted-sm" style="margin-bottom: 14px;">
+                        Red blood cell (RBC) compatibility chart showing which donor group can safely donate to which recipients.
+                    </p>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="feeling_well">Feeling healthy &amp; fever-free for the last 14 days? *</label>
-                        <select id="feeling_well" name="feeling_well">
-                            <option value="yes" <?= $feelingWell === 'yes' ? 'selected' : '' ?>>Yes, feeling healthy</option>
-                            <option value="no" <?= $feelingWell === 'no' ? 'selected' : '' ?>>No (Had fever, cold, or infection)</option>
-                        </select>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Donor</th>
+                                    <th>Can Donate To</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach (getAllBloodGroups() as $bg): ?>
+                                    <tr>
+                                        <td><span class="badge badge-blood"><?= escape($bg) ?></span></td>
+                                        <td class="muted-sm">
+                                            <?= escape(implode(', ', getCompatibleRecipientGroups($bg))) ?>
+                                            <?php if ($bg === 'O-'): ?>
+                                                <span class="badge badge-success" style="margin-left: 4px;">Universal Donor</span>
+                                            <?php elseif ($bg === 'AB+'): ?>
+                                                <span class="badge badge-scheduled" style="margin-left: 4px;">Universal Recipient</span>
+                                            <?php endif; ?>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="form-group">
-                        <label for="recent_tattoo_surgery">Tattoo, piercing, or major surgery in last 6 months? *</label>
-                        <select id="recent_tattoo_surgery" name="recent_tattoo_surgery">
-                            <option value="no" <?= $recentTattoo === 'no' ? 'selected' : '' ?>>No</option>
-                            <option value="yes" <?= $recentTattoo === 'yes' ? 'selected' : '' ?>>Yes</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-lg">Check My Eligibility</button>
-            </form>
+                </aside>
+            </div>
 
         </main>
     <?php if ($isLoggedIn): ?>
