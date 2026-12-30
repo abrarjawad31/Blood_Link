@@ -36,19 +36,6 @@ $reqStmt = $pdo->prepare(
 $reqStmt->execute([$user['id']]);
 $recentRequests = $reqStmt->fetchAll();
 
-// Fetch recent donor responses to this seeker's requests
-$respStmt = $pdo->prepare(
-    "SELECT rr.*, br.patient_name, br.blood_group, u.full_name AS donor_name, u.phone AS donor_phone
-     FROM request_responses rr
-     INNER JOIN blood_requests br ON br.id = rr.request_id
-     INNER JOIN users u ON u.id = rr.donor_id
-     WHERE br.seeker_id = ? AND rr.response_status != 'declined'
-     ORDER BY rr.responded_at DESC
-     LIMIT 5"
-);
-$respStmt->execute([$user['id']]);
-$recentResponses = $respStmt->fetchAll();
-
 $flash = getFlash();
 ?>
 <!DOCTYPE html>
@@ -95,60 +82,33 @@ $flash = getFlash();
                 </div>
             </div>
 
-            <div class="two-col-grid">
-                <section class="card">
-                    <div class="card-header">
-                        <h2>Recent Requests</h2>
-                        <a href="<?= escape(BASE_URL) ?>/public/seeker/my_requests.php" class="link-sm">View all</a>
-                    </div>
-                    <?php if (empty($recentRequests)): ?>
-                        <p class="muted">You haven't posted any blood requests yet.</p>
-                    <?php else: ?>
-                        <div class="list-stack">
-                            <?php foreach ($recentRequests as $req): ?>
-                                <div class="list-item">
-                                    <div>
-                                        <strong>Patient: </strong> <?= escape($req['patient_name']) ?>
-                                        <span class="badge badge-blood"><?= escape($req['blood_group']) ?></span>
-                                        <span class="badge badge-<?= escape($req['urgency']) ?>"><?= escape(strtoupper($req['urgency'])) ?></span>
-                                        <div class="muted-sm">Reason: <?= escape($req['patient_illness'] ?? 'Not specified') ?></div>
-                                        <div class="muted-sm"><?= escape($req['area']) ?>, <?= escape($req['city']) ?> &middot; <?= (int) $req['units_needed'] ?> unit(s)</div>
-                                    </div>
-                                    <div class="text-right">
-                                        <span class="badge badge-status-<?= escape($req['status']) ?>"><?= escape(ucfirst($req['status'])) ?></span>
-                                        <div class="muted-sm"><?= (int) $req['active_donors'] ?> active donor(s)</div>
-                                    </div>
+            <section class="card">
+                <div class="card-header">
+                    <h2>Recent Requests</h2>
+                    <a href="<?= escape(BASE_URL) ?>/public/seeker/my_requests.php" class="link-sm">View all</a>
+                </div>
+                <?php if (empty($recentRequests)): ?>
+                    <p class="muted">You haven't posted any blood requests yet.</p>
+                <?php else: ?>
+                    <div class="list-stack">
+                        <?php foreach ($recentRequests as $req): ?>
+                            <div class="list-item">
+                                <div>
+                                    <strong>Patient: </strong> <?= escape($req['patient_name']) ?>
+                                    <span class="badge badge-blood"><?= escape($req['blood_group']) ?></span>
+                                    <span class="badge badge-<?= escape($req['urgency']) ?>"><?= escape(strtoupper($req['urgency'])) ?></span>
+                                    <div class="muted-sm">Reason: <?= escape($req['patient_illness'] ?? 'Not specified') ?></div>
+                                    <div class="muted-sm"><?= escape($req['area']) ?>, <?= escape($req['city']) ?> &middot; <?= (int) $req['units_needed'] ?> unit(s)</div>
                                 </div>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endif; ?>
-                </section>
-
-                <section class="card">
-                    <div class="card-header">
-                        <h2>Incoming Donor Responses</h2>
-                        <a href="<?= escape(BASE_URL) ?>/public/seeker/my_requests.php" class="link-sm">Manage</a>
-                    </div>
-                    <?php if (empty($recentResponses)): ?>
-                        <p class="muted">No donor responses yet. Compatible donors nearby will see your open requests.</p>
-                    <?php else: ?>
-                        <div class="list-stack">
-                            <?php foreach ($recentResponses as $resp): ?>
-                                <div class="list-item">
-                                    <div>
-                                        <strong><?= escape($resp['donor_name']) ?></strong>
-                                        <span class="badge badge-blood"><?= escape($resp['blood_group']) ?></span>
-                                        <div class="muted-sm">For: <?= escape($resp['patient_name']) ?> &middot; Phone: <?= escape($resp['donor_phone']) ?></div>
-                                    </div>
-                                    <span class="badge badge-status-<?= escape($resp['response_status']) ?>">
-                                        <?= escape(str_replace('_', ' ', ucfirst($resp['response_status']))) ?>
-                                    </span>
+                                <div class="text-right">
+                                    <span class="badge badge-status-<?= escape($req['status']) ?>"><?= escape(ucfirst($req['status'])) ?></span>
+                                    <div class="muted-sm"><?= (int) $req['active_donors'] ?> active donor(s)</div>
                                 </div>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endif; ?>
-                </section>
-            </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </section>
         </main>
     </div>
 
