@@ -138,14 +138,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php endif; ?>
             <?php endif; ?>
 
-                    <form method="POST" action="" class="card">
+                    <form method="POST" action="" class="card eligibility-form">
                         <?= csrfField() ?>
 
+                        <div class="form-group">
+                            <label for="full_name">Your Name (Optional)</label>
+                            <input type="text" id="full_name" name="full_name" value="<?= escape($fullName) ?>" placeholder="e.g. Ayesha Rahman">
+                        </div>
+
                         <div class="form-row">
-                            <div class="form-group">
-                                <label for="full_name">Your Name (Optional)</label>
-                                <input type="text" id="full_name" name="full_name" value="<?= escape($fullName) ?>" placeholder="e.g. Ayesha Rahman">
-                            </div>
                             <div class="form-group">
                                 <label for="age">Age (Years) *</label>
                                 <input type="number" id="age" name="age" min="1" max="120" value="<?= escape((string) $age) ?>" placeholder="18 - 65" required>
@@ -158,11 +159,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="last_donation_date">Last Donation Date (Leave blank if never)</label>
+                                <label for="last_donation_date">Last Donation Date (If any)</label>
                                 <input type="date" id="last_donation_date" name="last_donation_date" max="<?= date('Y-m-d') ?>" value="<?= escape($lastDonation) ?>">
                             </div>
                             <div class="form-group">
-                                <label for="pregnant_breastfeeding">Currently pregnant or breastfeeding? *</label>
+                                <label for="pregnant_breastfeeding">Pregnant or breastfeeding? *</label>
                                 <select id="pregnant_breastfeeding" name="pregnant_breastfeeding">
                                     <option value="no" <?= $pregnant === 'no' ? 'selected' : '' ?>>No / Not Applicable</option>
                                     <option value="yes" <?= $pregnant === 'yes' ? 'selected' : '' ?>>Yes</option>
@@ -172,14 +173,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="feeling_well">Feeling healthy &amp; fever-free for the last 14 days? *</label>
+                                <label for="feeling_well">Healthy &amp; fever-free (14 days)? *</label>
                                 <select id="feeling_well" name="feeling_well">
                                     <option value="yes" <?= $feelingWell === 'yes' ? 'selected' : '' ?>>Yes, feeling healthy</option>
-                                    <option value="no" <?= $feelingWell === 'no' ? 'selected' : '' ?>>No (Had fever, cold, or infection)</option>
+                                    <option value="no" <?= $feelingWell === 'no' ? 'selected' : '' ?>>No (Had fever or infection)</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label for="recent_tattoo_surgery">Tattoo, piercing, or major surgery in last 6 months? *</label>
+                                <label for="recent_tattoo_surgery">Tattoo / surgery (last 6 months)? *</label>
                                 <select id="recent_tattoo_surgery" name="recent_tattoo_surgery">
                                     <option value="no" <?= $recentTattoo === 'no' ? 'selected' : '' ?>>No</option>
                                     <option value="yes" <?= $recentTattoo === 'yes' ? 'selected' : '' ?>>Yes</option>
@@ -187,7 +188,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </div>
                         </div>
 
-                        <div class="page-actions">
+                        <div class="page-actions" style="margin-top: 6px;">
                             <button type="submit" class="btn btn-primary btn-lg">Check My Eligibility</button>
                             <a href="<?= escape(BASE_URL) ?>/public/eligibility.php" class="btn btn-outline btn-lg">Reset</a>
                         </div>

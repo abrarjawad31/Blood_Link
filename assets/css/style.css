@@ -1608,6 +1608,17 @@ code {
     }
 }
 
+.eligibility-form .form-row {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+}
+
+@media (max-width: 640px) {
+    .eligibility-form .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
 .eligibility-reasons {
     margin: 10px 0 0 20px;
     display: flex;
