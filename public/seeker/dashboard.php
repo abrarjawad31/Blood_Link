@@ -90,22 +90,37 @@ $flash = getFlash();
                 <?php if (empty($recentRequests)): ?>
                     <p class="muted">You haven't posted any blood requests yet.</p>
                 <?php else: ?>
-                    <div class="list-stack">
-                        <?php foreach ($recentRequests as $req): ?>
-                            <div class="list-item">
-                                <div>
-                                    <strong>Patient: </strong> <?= escape($req['patient_name']) ?>
-                                    <span class="badge badge-blood"><?= escape($req['blood_group']) ?></span>
-                                    <span class="badge badge-<?= escape($req['urgency']) ?>"><?= escape(strtoupper($req['urgency'])) ?></span>
-                                    <div class="muted-sm">Reason: <?= escape($req['patient_illness'] ?? 'Not specified') ?></div>
-                                    <div class="muted-sm"><?= escape($req['area']) ?>, <?= escape($req['city']) ?> &middot; <?= (int) $req['units_needed'] ?> unit(s)</div>
-                                </div>
-                                <div class="text-right">
-                                    <span class="badge badge-status-<?= escape($req['status']) ?>"><?= escape(ucfirst($req['status'])) ?></span>
-                                    <div class="muted-sm"><?= (int) $req['active_donors'] ?> active donor(s)</div>
-                                </div>
-                            </div>
-                        <?php endforeach; ?>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient &amp; Reason</th>
+                                    <th>Group</th>
+                                    <th>Urgency</th>
+                                    <th>Location &amp; Units</th>
+                                    <th>Donors</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($recentRequests as $req): ?>
+                                    <tr>
+                                        <td>
+                                            <strong><?= escape($req['patient_name']) ?></strong>
+                                            <div class="muted-sm"><?= escape($req['patient_illness'] ?? 'Not specified') ?></div>
+                                        </td>
+                                        <td><span class="badge badge-blood"><?= escape($req['blood_group']) ?></span></td>
+                                        <td><span class="badge badge-<?= escape($req['urgency']) ?>"><?= escape(strtoupper($req['urgency'])) ?></span></td>
+                                        <td>
+                                            <?= escape($req['area']) ?>, <?= escape($req['city']) ?>
+                                            <div class="muted-sm"><?= (int) $req['units_needed'] ?> unit(s)</div>
+                                        </td>
+                                        <td class="muted-sm"><?= (int) $req['active_donors'] ?> active</td>
+                                        <td><span class="badge badge-status-<?= escape($req['status']) ?>"><?= escape(ucfirst($req['status'])) ?></span></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
                     </div>
                 <?php endif; ?>
             </section>
