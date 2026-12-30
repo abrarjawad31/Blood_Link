@@ -187,7 +187,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary btn-lg">Check My Eligibility</button>
+                        <div class="page-actions">
+                            <button type="submit" class="btn btn-primary btn-lg">Check My Eligibility</button>
+                            <a href="<?= escape(BASE_URL) ?>/public/eligibility.php" class="btn btn-outline btn-lg">Reset</a>
+                        </div>
                     </form>
                 </div>
 
