@@ -26,6 +26,7 @@ if ($activeMode === 'admin' && $userRole === 'admin') {
         ['label' => 'Active Donation',    'url' => '/public/donor/active_donation.php', 'match' => '/donor/active_donation.php'],
         ['label' => 'History & Certificate','url' => '/public/donor/history.php',       'match' => '/donor/history.php'],
         ['label' => 'Blood Drives',       'url' => '/public/donor/blood_drives.php',    'match' => '/donor/blood_drives.php'],
+        ['label' => 'Eligibility Checker','url' => '/public/eligibility.php',           'match' => '/eligibility.php'],
     ];
 } else {
     $navItems = [
@@ -51,9 +52,6 @@ if ($activeMode === 'admin' && $userRole === 'admin') {
             </a>
         <?php endforeach; ?>
         <?php if ($userRole !== 'admin'): ?>
-            <a href="<?= escape(BASE_URL) ?>/public/eligibility.php" class="sidebar-link <?= strpos($currentPath, '/eligibility.php') !== false ? 'active' : '' ?>">
-                Eligibility Checker
-            </a>
             <a href="<?= escape(BASE_URL) ?>/public/about.php" class="sidebar-link <?= strpos($currentPath, '/about.php') !== false ? 'active' : '' ?>">
                 About Us
             </a>
