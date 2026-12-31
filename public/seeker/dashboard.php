@@ -97,7 +97,7 @@ $flash = getFlash();
                                     <th>Patient &amp; Reason</th>
                                     <th>Group</th>
                                     <th>Urgency</th>
-                                    <th>Location &amp; Units</th>
+                                    <th>Meetup Location &amp; Units</th>
                                     <th>Donors</th>
                                     <th>Status</th>
                                 </tr>
@@ -112,7 +112,7 @@ $flash = getFlash();
                                         <td><span class="badge badge-blood"><?= escape($req['blood_group']) ?></span></td>
                                         <td><span class="badge badge-<?= escape($req['urgency']) ?>"><?= escape(strtoupper($req['urgency'])) ?></span></td>
                                         <td>
-                                            <?= escape($req['area']) ?>, <?= escape($req['city']) ?>
+                                            <?= escape($req['location_details']) ?>
                                             <div class="muted-sm"><?= (int) $req['units_needed'] ?> unit(s)</div>
                                         </td>
                                         <td class="muted-sm"><?= (int) $req['active_donors'] ?> active</td>

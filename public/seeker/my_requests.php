@@ -188,12 +188,17 @@ $flash = getFlash();
                                 </p>
                             </div>
                             <?php if (in_array($req['status'], ['open', 'matched'], true)): ?>
-                                <form method="POST" action="" class="inline-form">
-                                    <?= csrfField() ?>
-                                    <input type="hidden" name="action" value="close_request">
-                                    <input type="hidden" name="request_id" value="<?= (int) $req['id'] ?>">
-                                    <button type="submit" name="new_status" value="cancelled" class="btn btn-outline btn-sm">Cancel Request</button>
-                                </form>
+                                <div class="response-actions">
+                                    <?php if ($req['status'] === 'open' && empty($responsesByRequest[$req['id']])): ?>
+                                        <a href="<?= escape(BASE_URL) ?>/public/seeker/edit_request.php?id=<?= (int) $req['id'] ?>" class="btn btn-outline btn-sm">Edit Request</a>
+                                    <?php endif; ?>
+                                    <form method="POST" action="" class="inline-form">
+                                        <?= csrfField() ?>
+                                        <input type="hidden" name="action" value="close_request">
+                                        <input type="hidden" name="request_id" value="<?= (int) $req['id'] ?>">
+                                        <button type="submit" name="new_status" value="cancelled" class="btn btn-outline btn-sm">Cancel Request</button>
+                                    </form>
+                                </div>
                             <?php endif; ?>
                         </div>
 
