@@ -326,6 +326,72 @@ $featuredDonors = $pdo->query(
                 A 100% peer-to-peer voluntary blood seeker and donor network connecting people in urgent need directly with eligible donors.
             </p>
 
+            <!-- Our Story & Our Achievements -->
+            <div class="story-grid" style="margin-bottom: 28px;">
+                <div class="story-content">
+                    <h2>Our Story</h2>
+                    <p>
+                        Every day across Bangladesh, families face critical delays searching for compatible blood in emergencies —
+                        even though willing, eligible donors live just a few neighborhoods away. <strong>BloodLink</strong> was built to
+                        bridge that gap directly, peer to peer.
+                    </p>
+                    <p>
+                        <strong>BloodLink</strong> connects <strong><?= $activeDonorsCount ?>+ active verified donors</strong> across all
+                        64 districts with seekers in urgent need. We provide a free 24/7 emergency blood request and donor search platform,
+                        with no middlemen, no hospital portals, and no fees.
+                    </p>
+                    <p>
+                        Our goal is to strengthen the voluntary blood donation movement by making it fast, safe, and effortless for
+                        anyone to request blood or switch into Donor Mode to save a life.
+                    </p>
+                </div>
+
+                <div class="achievements-card">
+                    <h3>Our Achievements</h3>
+                    <div class="achievement-list">
+                        <div class="achievement-item">
+                            <span class="achievement-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </span>
+                            <div>
+                                <div class="achievement-value"><?= $activeDonorsCount ?>+</div>
+                                <div class="achievement-label">Active Donors Nationwide</div>
+                            </div>
+                        </div>
+
+                        <div class="achievement-item">
+                            <span class="achievement-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            </span>
+                            <div>
+                                <div class="achievement-value"><?= $successfulDonationsCount ?>+</div>
+                                <div class="achievement-label">Successful Blood Donations</div>
+                            </div>
+                        </div>
+
+                        <div class="achievement-item">
+                            <span class="achievement-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </span>
+                            <div>
+                                <div class="achievement-value">64</div>
+                                <div class="achievement-label">Districts Covered</div>
+                            </div>
+                        </div>
+
+                        <div class="achievement-item">
+                            <span class="achievement-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                            </span>
+                            <div>
+                                <div class="achievement-value"><?= $totalRegisteredUsers ?>+</div>
+                                <div class="achievement-label">Registered Community Members</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="contact-grid">
                 <div class="card contact-info-card">
                     <h2>Our Mission</h2>

@@ -24,7 +24,7 @@ $isUserLoggedIn = !empty($_SESSION['user_id']);
             <ul>
                 <?php if ($isUserLoggedIn): ?>
                     <li><a href="<?= escape(BASE_URL) ?>/public/profile.php">My Profile</a></li>
-                    <li><a href="<?= escape(BASE_URL) ?>/public/auth/logout.php">Logout</a></li>
+                    
                     <?php if (($_SESSION['role'] ?? 'user') === 'admin'): ?>
                         <li><a href="<?= escape(BASE_URL) ?>/public/admin/messages.php">User Messages</a></li>
                     <?php else: ?>
