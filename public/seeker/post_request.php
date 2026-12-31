@@ -34,6 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Please fill in all required fields (Patient Name, Patient Illness, Blood Group, City, Area, Location Details).';
         } elseif ($unitsNeeded < 1 || $unitsNeeded > 10) {
             $error = 'Units needed must be between 1 and 10.';
+        } elseif ($neededDate !== '' && $neededDate < date('Y-m-d')) {
+            $error = 'Needed date cannot be in the past. Please select today or a future date.';
         } else {
             // Handle optional slip upload safely (JPG, PNG, or PDF up to 2MB)
             $slipPath = null;
@@ -183,7 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <div class="form-group">
                         <label for="needed_date">Needed Date</label>
-                        <input type="date" id="needed_date" name="needed_date" value="<?= date('Y-m-d') ?>">
+                        <input type="date" id="needed_date" name="needed_date" min="<?= date('Y-m-d') ?>" value="<?= date('Y-m-d') ?>">
                     </div>
                 </div>
 

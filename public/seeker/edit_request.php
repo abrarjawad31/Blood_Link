@@ -58,6 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Please fill in all required fields.';
         } elseif ($unitsNeeded < 1 || $unitsNeeded > 10) {
             $error = 'Units needed must be between 1 and 10.';
+        } elseif ($neededDate !== '' && $neededDate < date('Y-m-d')) {
+            $error = 'Needed date cannot be in the past. Please select today or a future date.';
         } else {
             $slipPath = $request['slip_path'];
             if (!empty($_FILES['slip']['name']) && $_FILES['slip']['error'] !== UPLOAD_ERR_NO_FILE) {
@@ -186,7 +188,7 @@ $val = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $request;
                     </div>
                     <div class="form-group">
                         <label for="needed_date">Needed Date</label>
-                        <input type="date" id="needed_date" name="needed_date" value="<?= escape($val['needed_date'] ?? date('Y-m-d')) ?>">
+                        <input type="date" id="needed_date" name="needed_date" min="<?= date('Y-m-d') ?>" value="<?= escape($val['needed_date'] ?? date('Y-m-d')) ?>">
                     </div>
                 </div>
 
