@@ -22,14 +22,21 @@ if (!$profile) {
 
 $cooldown = getCooldownStatus($profile['last_donation_date'] ?? null);
 
-// Count compatible open requests (excluding self-match)
+// Count compatible open requests in the donor's city (excluding self-match & already-responded)
 $compatRecipients = getCompatibleRecipientGroups($profile['blood_group']);
 $placeholders     = implode(',', array_fill(0, count($compatRecipients), '?'));
 $alertCountStmt   = $pdo->prepare(
     "SELECT COUNT(*) FROM blood_requests
-     WHERE status = 'open' AND seeker_id != ? AND blood_group IN ($placeholders)"
+     WHERE status = 'open'
+       AND seeker_id != ?
+       AND LOWER(city) = LOWER(?)
+       AND blood_group IN ($placeholders)
+       AND NOT EXISTS (
+           SELECT 1 FROM request_responses rr
+           WHERE rr.request_id = blood_requests.id AND rr.donor_id = ?
+       )"
 );
-$alertCountStmt->execute(array_merge([$user['id']], $compatRecipients));
+$alertCountStmt->execute(array_merge([$user['id'], $profile['city']], $compatRecipients, [$user['id']]));
 $compatibleAlertCount = (int) $alertCountStmt->fetchColumn();
 
 // Count active accepted/on_the_way/arrived donation

@@ -24,12 +24,13 @@ $cooldown         = getCooldownStatus($profile['last_donation_date'] ?? null);
 $compatRecipients = getCompatibleRecipientGroups($profile['blood_group']);
 $placeholders     = implode(',', array_fill(0, count($compatRecipients), '?'));
 
-// Fetch open requests compatible with this donor's blood group (excluding self-match & already-responded)
+// Fetch open requests compatible with this donor's blood group AND city (excluding self-match & already-responded)
 $sql = "SELECT br.*, u.full_name AS seeker_name
         FROM blood_requests br
         INNER JOIN users u ON u.id = br.seeker_id
         WHERE br.status = 'open'
           AND br.seeker_id != ?
+          AND LOWER(br.city) = LOWER(?)
           AND br.blood_group IN ($placeholders)
           AND NOT EXISTS (
               SELECT 1 FROM request_responses rr
@@ -37,7 +38,7 @@ $sql = "SELECT br.*, u.full_name AS seeker_name
           )
         ORDER BY FIELD(br.urgency, 'sos', 'scheduled'), br.created_at DESC";
 
-$params = array_merge([$user['id']], $compatRecipients, [$user['id']]);
+$params = array_merge([$user['id'], $profile['city']], $compatRecipients, [$user['id']]);
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $requests = $stmt->fetchAll();
@@ -60,6 +61,7 @@ $requests = $stmt->fetchAll();
                 <div>
                     <h1>Compatible Blood Requests</h1>
                     <p class="muted">
+                        Showing requests in <strong><?= escape($profile['city']) ?></strong> &middot;
                         Your group (<strong><?= escape($profile['blood_group']) ?></strong>) can donate to:
                         <strong><?= escape(implode(', ', $compatRecipients)) ?></strong>
                     </p>

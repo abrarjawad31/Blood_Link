@@ -70,6 +70,12 @@ if ($decision === 'accept') {
         exit;
     }
 
+    // Check city match
+    if (strcasecmp(trim($request['city']), trim($profile['city'])) !== 0) {
+        echo json_encode(['ok' => false, 'error' => 'This request is in a different city (' . $request['city'] . ').']);
+        exit;
+    }
+
     $pdo->beginTransaction();
     try {
         $pdo->prepare(
