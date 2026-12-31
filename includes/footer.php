@@ -34,8 +34,6 @@ $isUserLoggedIn = !empty($_SESSION['user_id']);
                 <?php else: ?>
                     <li><a href="<?= escape(BASE_URL) ?>/public/find_donors.php">Find Donors</a></li>
                     <li><a href="<?= escape(BASE_URL) ?>/public/eligibility.php">Eligibility Checker</a></li>
-                    <li><a href="<?= escape(BASE_URL) ?>/public/auth/register.php">Create Account</a></li>
-                    <li><a href="<?= escape(BASE_URL) ?>/public/auth/login.php">Login</a></li>
                     <li><a href="<?= escape(BASE_URL) ?>/public/index.php#about">About Us</a></li>
                     <li><a href="<?= escape(BASE_URL) ?>/public/index.php#contact">Contact Us</a></li>
                 <?php endif; ?>

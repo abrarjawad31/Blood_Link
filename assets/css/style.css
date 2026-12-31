@@ -281,6 +281,17 @@ code {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.landing-center-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
 }
 
 .landing-actions,

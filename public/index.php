@@ -113,12 +113,14 @@ $featuredDonors = $pdo->query(
                 <span class="brand-drop">&#10084;</span>
                 <span class="brand-text">BloodLink</span>
             </a>
-            <div class="landing-actions">
+            <nav class="landing-center-nav" aria-label="Main navigation">
                 <a href="<?= escape(BASE_URL) ?>/public/index.php" class="btn btn-outline nav-active" aria-current="page">Home</a>
                 <a href="<?= escape(BASE_URL) ?>/public/find_donors.php" class="btn btn-outline">Find Donors</a>
                 <a href="<?= escape(BASE_URL) ?>/public/eligibility.php" class="btn btn-outline">Eligibility Checker</a>
-                <a href="#about" class="btn btn-outline">About Us</a>
-                <a href="#contact" class="btn btn-outline">Contact Us</a>
+                <a href="#about" class="btn btn-outline">About</a>
+                <a href="#contact" class="btn btn-outline">Contact</a>
+            </nav>
+            <div class="landing-actions">
                 <a href="<?= escape(BASE_URL) ?>/public/auth/login.php" class="btn btn-outline">Login</a>
                 <a href="<?= escape(BASE_URL) ?>/public/auth/register.php" class="btn btn-primary">Create Account</a>
             </div>
@@ -217,190 +219,6 @@ $featuredDonors = $pdo->query(
                         </div>
                     <?php endforeach; ?>
                 <?php endif; ?>
-            </div>
-        </section>
-
-        <!-- Section 1: Frequently Asked Questions -->
-        <section class="landing-section faq-section">
-            <div class="faq-header">
-                <span class="faq-pill">? Frequently Asked Questions</span>
-                <h2 class="section-title">Common Questions About <span class="text-red">Blood Donation</span></h2>
-                <p class="section-subtitle">
-                    Find answers to common questions about peer-to-peer blood requests, donor eligibility, and safety on BloodLink.
-                </p>
-            </div>
-
-            <div class="faq-list">
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        <span class="faq-q-left">
-                            <span class="faq-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                            </span>
-                            <span class="faq-q-text">
-                                <span class="faq-cat">Emergency</span>
-                                <strong>How do I find an urgent blood donor at night?</strong>
-                            </span>
-                        </span>
-                        <span class="faq-chevron">&#9662;</span>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>
-                            Sign in with OTP and post an <strong>SOS Request</strong> in Seeker Mode with the patient's blood group,
-                            illness/reason, and exact meetup address. BloodLink immediately notifies compatible, available donors
-                            in your city, and you can also browse matching donors directly in Search Donors.
-                        </p>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        <span class="faq-q-left">
-                            <span class="faq-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            </span>
-                            <span class="faq-q-text">
-                                <span class="faq-cat">Legal &amp; Policy</span>
-                                <strong>Is blood donation completely free on BloodLink?</strong>
-                            </span>
-                        </span>
-                        <span class="faq-chevron">&#9662;</span>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>
-                            Yes. BloodLink is a 100% voluntary peer-to-peer platform. Demanding or paying money for blood is strictly
-                            prohibited, and any suspected broker or fee demand can be reported directly to moderators for action.
-                        </p>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        <span class="faq-q-left">
-                            <span class="faq-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
-                            </span>
-                            <span class="faq-q-text">
-                                <span class="faq-cat">Eligibility</span>
-                                <strong>Who can donate blood in Bangladesh?</strong>
-                            </span>
-                        </span>
-                        <span class="faq-chevron">&#9662;</span>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>
-                            Blood donation eligibility in Bangladesh: Age <strong>18-65 years</strong>, weight minimum
-                            <strong>50kg</strong>, hemoglobin <strong>≥12.5 g/dL</strong>, no tattoos in last 6 months,
-                            not pregnant or breastfeeding, no major surgeries in last 6 months.
-                        </p>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        <span class="faq-q-left">
-                            <span class="faq-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-                            </span>
-                            <span class="faq-q-text">
-                                <span class="faq-cat">Blood Groups</span>
-                                <strong>How does ABO/Rh blood group matching work?</strong>
-                            </span>
-                        </span>
-                        <span class="faq-chevron">&#9662;</span>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>
-                            BloodLink uses a built-in ABO/Rh red-cell compatibility matrix so seekers only see medically compatible
-                            donors (for example, O- can donate to all groups, while AB+ can receive from all 8 groups).
-                        </p>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        <span class="faq-q-left">
-                            <span class="faq-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                            </span>
-                            <span class="faq-q-text">
-                                <span class="faq-cat">Privacy</span>
-                                <strong>When are phone numbers shared between seeker and donor?</strong>
-                            </span>
-                        </span>
-                        <span class="faq-chevron">&#9662;</span>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>
-                            Donor phone numbers remain masked in search results. Contact numbers and direct peer-to-peer chat are
-                            unlocked only after a donor accepts a blood request.
-                        </p>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        <span class="faq-q-left">
-                            <span class="faq-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                            </span>
-                            <span class="faq-q-text">
-                                <span class="faq-cat">Health</span>
-                                <strong>How often can I donate blood?</strong>
-                            </span>
-                        </span>
-                        <span class="faq-chevron">&#9662;</span>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>
-                            BloodLink enforces a <strong>90-day medical cooldown</strong> after every confirmed donation to protect
-                            donor health. You can view your remaining cooldown countdown anytime on the Donor Dashboard.
-                        </p>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        <span class="faq-q-left">
-                            <span class="faq-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                            </span>
-                            <span class="faq-q-text">
-                                <span class="faq-cat">Recovery</span>
-                                <strong>What should I eat after donating blood?</strong>
-                            </span>
-                        </span>
-                        <span class="faq-chevron">&#9662;</span>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>
-                            After blood donation: Drink water/juice immediately, eat light snacks, rest 10-15 minutes,
-                            avoid heavy food and intense exercise.
-                        </p>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary class="faq-question">
-                        <span class="faq-q-left">
-                            <span class="faq-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
-                            </span>
-                            <span class="faq-q-text">
-                                <span class="faq-cat">Eligibility</span>
-                                <strong>Can I donate blood if i have a tattoo?</strong>
-                            </span>
-                        </span>
-                        <span class="faq-chevron">&#9662;</span>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>
-                            If you got a tattoo in the last <strong>6 months</strong>, you cannot donate blood.
-                            After 6 months, if no infection and completely healed, you can donate.
-                            This rule applies to piercings and acupuncture as well. BloodLink guidelines follow WHO standards.
-                        </p>
-                    </div>
-                </details>
             </div>
         </section>      
         
@@ -594,6 +412,190 @@ $featuredDonors = $pdo->query(
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+         <!-- Section 1: Frequently Asked Questions -->
+        <section class="landing-section faq-section">
+            <div class="faq-header">
+                <span class="faq-pill">? Frequently Asked Questions</span>
+                <h2 class="section-title">Common Questions About <span class="text-red">Blood Donation</span></h2>
+                <p class="section-subtitle">
+                    Find answers to common questions about peer-to-peer blood requests, donor eligibility, and safety on BloodLink.
+                </p>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span class="faq-q-left">
+                            <span class="faq-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </span>
+                            <span class="faq-q-text">
+                                <span class="faq-cat">Emergency</span>
+                                <strong>How do I find an urgent blood donor at night?</strong>
+                            </span>
+                        </span>
+                        <span class="faq-chevron">&#9662;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>
+                            Sign in with OTP and post an <strong>SOS Request</strong> in Seeker Mode with the patient's blood group,
+                            illness/reason, and exact meetup address. BloodLink immediately notifies compatible, available donors
+                            in your city, and you can also browse matching donors directly in Search Donors.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span class="faq-q-left">
+                            <span class="faq-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </span>
+                            <span class="faq-q-text">
+                                <span class="faq-cat">Legal &amp; Policy</span>
+                                <strong>Is blood donation completely free on BloodLink?</strong>
+                            </span>
+                        </span>
+                        <span class="faq-chevron">&#9662;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>
+                            Yes. BloodLink is a 100% voluntary peer-to-peer platform. Demanding or paying money for blood is strictly
+                            prohibited, and any suspected broker or fee demand can be reported directly to moderators for action.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span class="faq-q-left">
+                            <span class="faq-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+                            </span>
+                            <span class="faq-q-text">
+                                <span class="faq-cat">Eligibility</span>
+                                <strong>Who can donate blood in Bangladesh?</strong>
+                            </span>
+                        </span>
+                        <span class="faq-chevron">&#9662;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>
+                            Blood donation eligibility in Bangladesh: Age <strong>18-65 years</strong>, weight minimum
+                            <strong>50kg</strong>, hemoglobin <strong>≥12.5 g/dL</strong>, no tattoos in last 6 months,
+                            not pregnant or breastfeeding, no major surgeries in last 6 months.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span class="faq-q-left">
+                            <span class="faq-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                            </span>
+                            <span class="faq-q-text">
+                                <span class="faq-cat">Blood Groups</span>
+                                <strong>How does ABO/Rh blood group matching work?</strong>
+                            </span>
+                        </span>
+                        <span class="faq-chevron">&#9662;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>
+                            BloodLink uses a built-in ABO/Rh red-cell compatibility matrix so seekers only see medically compatible
+                            donors (for example, O- can donate to all groups, while AB+ can receive from all 8 groups).
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span class="faq-q-left">
+                            <span class="faq-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </span>
+                            <span class="faq-q-text">
+                                <span class="faq-cat">Privacy</span>
+                                <strong>When are phone numbers shared between seeker and donor?</strong>
+                            </span>
+                        </span>
+                        <span class="faq-chevron">&#9662;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>
+                            Donor phone numbers remain masked in search results. Contact numbers and direct peer-to-peer chat are
+                            unlocked only after a donor accepts a blood request.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span class="faq-q-left">
+                            <span class="faq-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </span>
+                            <span class="faq-q-text">
+                                <span class="faq-cat">Health</span>
+                                <strong>How often can I donate blood?</strong>
+                            </span>
+                        </span>
+                        <span class="faq-chevron">&#9662;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>
+                            BloodLink enforces a <strong>90-day medical cooldown</strong> after every confirmed donation to protect
+                            donor health. You can view your remaining cooldown countdown anytime on the Donor Dashboard.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span class="faq-q-left">
+                            <span class="faq-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            </span>
+                            <span class="faq-q-text">
+                                <span class="faq-cat">Recovery</span>
+                                <strong>What should I eat after donating blood?</strong>
+                            </span>
+                        </span>
+                        <span class="faq-chevron">&#9662;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>
+                            After blood donation: Drink water/juice immediately, eat light snacks, rest 10-15 minutes,
+                            avoid heavy food and intense exercise.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span class="faq-q-left">
+                            <span class="faq-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+                            </span>
+                            <span class="faq-q-text">
+                                <span class="faq-cat">Eligibility</span>
+                                <strong>Can I donate blood if i have a tattoo?</strong>
+                            </span>
+                        </span>
+                        <span class="faq-chevron">&#9662;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>
+                            If you got a tattoo in the last <strong>6 months</strong>, you cannot donate blood.
+                            After 6 months, if no infection and completely healed, you can donate.
+                            This rule applies to piercings and acupuncture as well. BloodLink guidelines follow WHO standards.
+                        </p>
+                    </div>
+                </details>
             </div>
         </section>
 
